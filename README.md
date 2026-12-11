@@ -43,6 +43,9 @@ shield/
 
 ## Instalação
 
+> O repo é privado: a máquina precisa de login no GitHub. Passo a passo para
+> Windows (testado) e macOS no [ONBOARDING.md](ONBOARDING.md#1-nova-máquina--setup-inicial).
+
 Em qualquer sessão do Claude Code (terminal ou aba Code do Claude Desktop):
 
 ```

@@ -115,15 +115,7 @@ return Response(serializer.data, status=201)
 return Response(status=204)
 ```
 
-Isso vale também nos testes:
-
-```python
-# ✅ correto
-assert response.status_code == status.HTTP_201_CREATED
-
-# ❌ errado
-assert response.status_code == 201
-```
+Isso vale também nos asserts de testes (veja `django-testing`).
 
 ---
 
@@ -146,17 +138,9 @@ class LessonSerializer(serializers.ModelSerializer):
 
 ---
 
-## 6. URLs em testes: hardcoded, nunca `reverse()`
+## 6. URLs em testes
 
-```python
-# ✅ correto
-PURCHASE_RECEIPT_URL = "/api/v1/purchase-receipts/"
-
-# ❌ errado — viola convenção do projeto
-PURCHASE_RECEIPT_URL = reverse("purchase-receipt-list")
-```
-
-Motivo: `reverse()` oculta erros de roteamento e acopla o teste ao nome da URL.
+Testes usam URLs hardcoded, nunca `reverse()`. Detalhes na skill `django-testing`.
 
 ---
 
@@ -192,20 +176,6 @@ class CampaignViewSet(viewsets.ModelViewSet):
 
 ---
 
-## Checklist de revisão de view/serializer
-
-- [ ] View não contém lógica de negócio
-- [ ] `get_queryset()` usa `select_related`/`prefetch_related` para todas as relações do serializer
-- [ ] `get_queryset()` tem type hint `-> QuerySet`
-- [ ] `authentication_classes` declarado apenas para exceções (com comentário)
-- [ ] `permission_classes` declarado explicitamente
-- [ ] Status codes usam `status.HTTP_*` — nunca inteiros raw
-- [ ] Serializer não executa queries complexas nem atualiza outros modelos
-- [ ] Todos os métodos têm type hints
-- [ ] URLs em testes são hardcoded (sem `reverse()`)
-- [ ] Side effects em `perform_create`/`perform_update`, não no serializer
-
----
 
 ## 9. Recuperação de objetos: `get_object_or_404`
 
@@ -230,3 +200,19 @@ def retrieve(self, request, pk=None) -> Response:
 Para ViewSets que herdam de `ModelViewSet` ou `RetrieveModelMixin`, o
 `get_object()` já usa `get_object_or_404` internamente — não sobrescreva
 sem necessidade.
+
+---
+
+## Checklist de revisão de view/serializer
+
+- [ ] View não contém lógica de negócio
+- [ ] `get_queryset()` usa `select_related`/`prefetch_related` para todas as relações do serializer
+- [ ] `get_queryset()` tem type hint `-> QuerySet`
+- [ ] `authentication_classes` declarado apenas para exceções (com comentário)
+- [ ] `permission_classes` declarado explicitamente
+- [ ] Status codes usam `status.HTTP_*` — nunca inteiros raw
+- [ ] Serializer não executa queries complexas nem atualiza outros modelos
+- [ ] Todos os métodos têm type hints
+- [ ] URLs em testes são hardcoded (sem `reverse()`)
+- [ ] Side effects em `perform_create`/`perform_update`, não no serializer
+- [ ] `get_object_or_404` (ou `get_object()`) em vez de `.get()` direto

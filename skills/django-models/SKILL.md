@@ -158,21 +158,6 @@ Veja a skill `django-patterns` para detalhes completos do Outbox Pattern.
 
 ---
 
-## Checklist de revisão de model
-
-- [ ] Herda de `StandardModelMixin`
-- [ ] Todos os campos têm `help_text`
-- [ ] Todos os campos têm `db_comment`
-- [ ] `Meta` tem `db_table_comment`
-- [ ] `Meta` tem `verbose_name` / `verbose_name_plural` em português
-- [ ] `__str__` tem `-> str:`
-- [ ] Todos os métodos têm type hints em parâmetros e retorno
-- [ ] Enums em `apps/core/enum.py`, não inline
-- [ ] `TextChoices` para persistidos, `Enum` puro para externos
-- [ ] Índices declarados em `Meta.indexes` para campos filtrados frequentemente
-- [ ] History usa `HistoricalRecordsWithoutAuthor` se aplicável
-
----
 
 ## 9. Migrations: obrigatórias para toda mudança de model
 
@@ -210,3 +195,21 @@ cursor.execute("SELECT * FROM campaign WHERE status = '%s'" % status)
 # ❌ evitar — SQL raw onde o ORM resolve
 cursor.execute("SELECT * FROM campaign WHERE is_active = true")
 ```
+
+---
+
+## Checklist de revisão de model
+
+- [ ] Herda de `StandardModelMixin`
+- [ ] Todos os campos têm `help_text`
+- [ ] Todos os campos têm `db_comment`
+- [ ] `Meta` tem `db_table_comment`
+- [ ] `Meta` tem `verbose_name` / `verbose_name_plural` em português
+- [ ] `__str__` tem `-> str:`
+- [ ] Todos os métodos têm type hints em parâmetros e retorno
+- [ ] Enums em `apps/core/enum.py`, não inline
+- [ ] `TextChoices` para persistidos, `Enum` puro para externos
+- [ ] Índices declarados em `Meta.indexes` para campos filtrados frequentemente
+- [ ] History usa `HistoricalRecordsWithoutAuthor` se aplicável
+- [ ] Migration gerada para toda mudança de model
+- [ ] SQL raw só com justificativa em comentário e parâmetros (`%s` + lista)

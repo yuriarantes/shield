@@ -108,6 +108,8 @@ CAMPAIGN_DETAIL_URL = "/api/v1/campaigns/{id}/"
 CAMPAIGN_URL = reverse("campaign-list")
 ```
 
+Motivo: `reverse()` esconde erros de roteamento e acopla o teste ao nome da rota.
+
 ---
 
 ## 6. Status codes: sempre semânticos, nunca inteiros raw

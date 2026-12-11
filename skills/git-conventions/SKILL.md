@@ -11,8 +11,9 @@ description: >
 
 ## 1. Regra de ouro: nunca commite sem autorização
 
-**Sempre** mostre a mensagem planejada e aguarde confirmação explícita do
-usuário antes de rodar `git commit`. Sem exceção.
+Só commite quando o usuário pedir explicitamente ("commita", "faz o commit").
+Se ele não pediu, mostre a mensagem planejada e pare. Um pedido explícito de
+commit já é a autorização: não pergunte de novo.
 
 ---
 
@@ -25,7 +26,7 @@ usuário antes de rodar `git commit`. Sem exceção.
 - bullet para mudança 1
 - bullet para mudança 2
 
-Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>
+Co-Authored-By: Claude <Modelo> <noreply@anthropic.com>
 ```
 
 ### Tipos válidos
@@ -62,10 +63,12 @@ feat!: remove legacy authentication endpoint
 
 ### `Co-Authored-By` obrigatório
 
-Sempre inclua o trailer ao final:
+Sempre inclua o trailer ao final, com o nome do modelo que está rodando
+(ex.: `Claude Opus 5.5`, `Claude Sonnet 5.5`). Não copie um nome de modelo
+fixo de exemplos antigos.
 
 ```
-Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>
+Co-Authored-By: Claude <Modelo> <noreply@anthropic.com>
 ```
 
 ### Uso de HEREDOC para evitar problemas de escaping
@@ -77,7 +80,7 @@ feat(payment): add bulk payment processing with outbox events
 - implement PaymentManager.bulk_create_with_events
 - ensure Published objects are created within the same transaction
 
-Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>
+Co-Authored-By: Claude <Modelo> <noreply@anthropic.com>
 EOF
 )"
 ```
@@ -196,7 +199,7 @@ git log --oneline -3  # confirma o commit criado
 
 ## Checklist de commit
 
-- [ ] Usuário autorizou explicitamente o commit
+- [ ] Usuário pediu explicitamente o commit
 - [ ] Branch criada se estava em main/master
 - [ ] Arquivos staged por nome — sem `git add -A` ou `git add .`
 - [ ] Nenhum `.env`, `*.pyc` ou secret incluído

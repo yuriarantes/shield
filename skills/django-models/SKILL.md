@@ -1,12 +1,10 @@
 ---
 name: django-models
 description: >
-  OBRIGATÓRIO para qualquer tarefa envolvendo models Django em projetos JSM.
-  Consulte SEMPRE antes de criar, editar, revisar ou discutir models Django —
-  incluindo campos, Meta, mixins, enums, managers, histórico ou índices.
-  Use também ao revisar PRs, ao detectar ausência de help_text, db_comment,
-  db_table_comment, type hints em __str__, enums inline, ou models sem
-  StandardModelMixin. Nunca crie ou modifique um model sem consultar esta skill.
+  Padrões para models Django: StandardModelMixin, help_text, db_comment, enums,
+  managers, índices, migrations e SQL raw. Use ao criar, editar ou revisar
+  models.py, um arquivo em models/, uma migration, campos, Meta ou queries SQL
+  raw, e ao planejar mudanças de schema.
 ---
 
 # Django Models — Convenções JSM
@@ -160,21 +158,6 @@ Veja a skill `django-patterns` para detalhes completos do Outbox Pattern.
 
 ---
 
-## Checklist de revisão de model
-
-- [ ] Herda de `StandardModelMixin`
-- [ ] Todos os campos têm `help_text`
-- [ ] Todos os campos têm `db_comment`
-- [ ] `Meta` tem `db_table_comment`
-- [ ] `Meta` tem `verbose_name` / `verbose_name_plural` em português
-- [ ] `__str__` tem `-> str:`
-- [ ] Todos os métodos têm type hints em parâmetros e retorno
-- [ ] Enums em `apps/core/enum.py`, não inline
-- [ ] `TextChoices` para persistidos, `Enum` puro para externos
-- [ ] Índices declarados em `Meta.indexes` para campos filtrados frequentemente
-- [ ] History usa `HistoricalRecordsWithoutAuthor` se aplicável
-
----
 
 ## 9. Migrations: obrigatórias para toda mudança de model
 
@@ -212,3 +195,21 @@ cursor.execute("SELECT * FROM campaign WHERE status = '%s'" % status)
 # ❌ evitar — SQL raw onde o ORM resolve
 cursor.execute("SELECT * FROM campaign WHERE is_active = true")
 ```
+
+---
+
+## Checklist de revisão de model
+
+- [ ] Herda de `StandardModelMixin`
+- [ ] Todos os campos têm `help_text`
+- [ ] Todos os campos têm `db_comment`
+- [ ] `Meta` tem `db_table_comment`
+- [ ] `Meta` tem `verbose_name` / `verbose_name_plural` em português
+- [ ] `__str__` tem `-> str:`
+- [ ] Todos os métodos têm type hints em parâmetros e retorno
+- [ ] Enums em `apps/core/enum.py`, não inline
+- [ ] `TextChoices` para persistidos, `Enum` puro para externos
+- [ ] Índices declarados em `Meta.indexes` para campos filtrados frequentemente
+- [ ] History usa `HistoricalRecordsWithoutAuthor` se aplicável
+- [ ] Migration gerada para toda mudança de model
+- [ ] SQL raw só com justificativa em comentário e parâmetros (`%s` + lista)

@@ -1,0 +1,14 @@
+{
+  "name": "yuriarantes-shield",
+  "description": "Marketplace pessoal do Shield",
+  "owner": {
+    "name": "Yuri Arantes"
+  },
+  "plugins": [
+    {
+      "name": "shield",
+      "source": "./",
+      "description": "Skills e agents para Python/Django/DRF (padrões JSM)"
+    }
+  ]
+}

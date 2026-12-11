@@ -1,12 +1,10 @@
 ---
 name: django-testing
 description: >
-  OBRIGATÓRIO para qualquer tarefa envolvendo testes em projetos JSM.
-  Consulte SEMPRE antes de criar ou editar testes, fixtures, factories ou
-  mocks. Use também ao detectar uso de django.test.TestCase, Model.objects.create()
-  em testes, reverse() em testes, status codes como inteiros raw nos asserts,
-  builders duplicados entre arquivos, ou testes sem isolamento de banco.
-  Nunca escreva testes sem consultar esta skill.
+  Padrões de testes Python/Django com pytest: model_bakery, builders, fixtures,
+  mocks, isolamento de banco e Docker. Use ao criar, editar ou revisar arquivos
+  test_*.py, *_test.py, conftest.py ou a pasta tests/, e ao investigar teste
+  quebrado.
 ---
 
 # Django Testing — Convenções JSM
@@ -109,6 +107,8 @@ CAMPAIGN_DETAIL_URL = "/api/v1/campaigns/{id}/"
 # ❌ errado
 CAMPAIGN_URL = reverse("campaign-list")
 ```
+
+Motivo: `reverse()` esconde erros de roteamento e acopla o teste ao nome da rota.
 
 ---
 

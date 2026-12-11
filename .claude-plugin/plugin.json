@@ -1,0 +1,10 @@
+{
+  "name": "shield",
+  "version": "0.3.0",
+  "description": "Skills e agents para desenvolvimento Python/Django/DRF seguindo os padrões JSM.",
+  "author": {
+    "name": "Yuri Arantes"
+  },
+  "repository": "https://github.com/yuriarantes/shield",
+  "keywords": ["python", "django", "drf", "code-review", "git"]
+}

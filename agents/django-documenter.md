@@ -1,35 +1,11 @@
 ---
 name: django-documenter
-description: |
-  DJANGO DOCUMENTER — Django documentation and visualization specialist. USE FOR: architectural documentation; API documentation with request/response examples; Mermaid flow and sequence diagrams; integration guides; CLAUDE.md creation and updates. PROVIDES: clear developer-facing documentation; Mermaid diagrams; API specs with real examples.
-
-  <example>
-  Context: User wants to document a newly implemented module.
-  user: "Document the STOMP messaging module I just implemented"
-  assistant: "I'll use django-documenter to create the technical documentation with a flow diagram."
-  <commentary>
-  Module documentation with diagram → django-documenter.
-  </commentary>
-  </example>
-
-  <example>
-  Context: User wants API documentation for an endpoint.
-  user: "Create documentation for the order creation endpoint with request/response examples"
-  assistant: "Launching django-documenter to generate the API documentation with real examples."
-  <commentary>
-  API endpoint documentation → django-documenter.
-  </commentary>
-  </example>
-
-  <example>
-  Context: User wants an architecture diagram.
-  user: "Generate a flow diagram for the checkout process"
-  assistant: "I'll use django-documenter to map the flow and generate a Mermaid diagram."
-  <commentary>
-  Flow or architecture diagram → django-documenter.
-  </commentary>
-  </example>
-tools: Read, Write, Edit, Grep, Glob, WebFetch
+description: >
+  Escreve documentação técnica de projetos Django: docs de módulo e API com
+  exemplos de request/response, diagramas Mermaid, guias de integração e
+  CLAUDE.md. Use quando o usuário pedir para documentar um módulo, endpoint ou
+  fluxo.
+tools: Read, Write, Edit, Grep, Glob, WebFetch, Skill
 model: sonnet
 color: blue
 ---

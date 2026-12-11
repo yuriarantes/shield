@@ -1,12 +1,10 @@
 ---
 name: python-code-standards
 description: >
-  OBRIGATÓRIO para qualquer código Python escrito ou revisado em projetos JSM.
-  Consulte SEMPRE antes de escrever qualquer função, método ou módulo Python.
-  Use também ao detectar f-strings em qualquer contexto, .format() em strings,
-  funções sem type hints, imports desorganizados ou órfãos, commits sem
-  confirmação do usuário, ou mensagens de commit com linhas acima de 100
-  caracteres. Esta skill se aplica a TODO código Python — sem exceções.
+  Padrões de código Python do Yuri (JSM): type hints, strings sem f-string nem
+  .format(), organização de imports, exceções sem bare except, mutable defaults
+  e segredos. Use sempre que for escrever, editar ou revisar qualquer arquivo
+  .py, mesmo pequeno, e ao refatorar funções, métodos ou módulos Python.
 ---
 
 # Python Code Standards — JSM
@@ -109,7 +107,7 @@ Um import não utilizado é erro — não deixe para depois.
 
 ---
 
-## 4. Python moderno: use features ≥ 3.12
+## 4. Python moderno (projetos em Python ≥ 3.12)
 
 ```python
 # ✅ union types com | (Python 3.10+)
@@ -131,48 +129,15 @@ def get_map() -> dict[str, int]: ...
 
 ---
 
-## 5. Regras de commit
+## 5. Commits
 
-**Nunca commite sem autorização explícita do usuário.**
-Sempre mostre a mensagem planejada e aguarde confirmação antes de rodar `git commit`.
-
-```
-# formato
-<tipo>(<escopo>): <resumo em até 72 caracteres>
-
-<corpo — opcional, linhas de até 100 caracteres>
-- bullet point para mudança 1
-- bullet point para mudança 2
-  continuação longa quebrada aqui se necessário
-
-# tipos comuns
-feat:     nova funcionalidade
-fix:      correção de bug
-refactor: refatoração sem mudança de comportamento
-test:     adição ou correção de testes
-chore:    manutenção, deps, configuração
-docs:     documentação
-```
-
-```bash
-# ✅ correto
-feat(payment): add bulk payment processing with outbox events
-
-- implement PaymentManager.bulk_create_with_events
-- ensure Published objects are created within the same transaction
-- add integration tests for bulk creation flow
-
-# ❌ errado — linha do corpo muito longa (commitlint rejeita > 100 chars)
-feat(payment): add bulk payment processing with outbox events
-
-- implement PaymentManager.bulk_create_with_events to ensure atomicity between payment persistence and event publishing
-```
+Regras de commit (formato, autorização, limites de linha) vivem na skill
+`git-conventions`. Não duplique aqui.
 
 ---
 
-## 6. Checklist pré-commit
+## 6. Checklist antes de declarar pronto
 
-Antes de declarar uma implementação como pronta:
 
 - [ ] Todos os imports organizados (stdlib → third-party → local)
 - [ ] Nenhum import órfão após remoções
@@ -182,7 +147,6 @@ Antes de declarar uma implementação como pronta:
 - [ ] Logging usa `%s` como argumento separado — nunca pré-formatado
 - [ ] `pre-commit run --files <arquivos-modificados>` executado e passando
 - [ ] Testes rodando: `docker compose run integration-tests pytest <path> -vv`
-- [ ] Mensagem de commit mostrada ao usuário **antes** de commitar
 
 ---
 

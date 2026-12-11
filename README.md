@@ -14,41 +14,70 @@
 | `django-testing` | pytest, model_bakery, builders, mocks, Docker |
 | `git-conventions` | Conventional Commits, HEREDOC, Co-Authored-By, regras de segurança git, PR |
 
-## Agents (versões atualizadas para referenciar o Shield)
+## Agents
 
-| Agent | Mudança |
-|-------|---------|
-| `django-dev` | Remove regras inline — referencia Shield skills por tarefa |
-| `django-analyzer` | Aponta skill de solução em cada finding |
-| `python-django-reviewer` | Checklist derivado das skills — Shield como fonte de verdade |
+| Agent | Quando usar |
+|-------|-------------|
+| `task-planner` | Entender e quebrar uma task em subtasks |
+| `django-analyzer` | Investigar código existente sem modificar |
+| `django-dev` | Implementar feature ou fix seguindo as skills |
+| `python-django-reviewer` | Revisar código antes do PR |
+| `django-documenter` | Documentar módulo ou endpoint |
+| `git-commit` | Commitar e abrir PR |
+
+Dentro do plugin, skills e agents ganham o prefixo `shield:` (ex.: `shield:django-dev`).
 
 ## Estrutura
 
 ```
 shield/
-├── README.md
-├── scripts/
-│   └── package_all.sh
-├── skills/
-│   ├── python-code-standards/
-│   ├── django-models/
-│   ├── django-views-and-serializers/
-│   ├── django-settings-and-env/
-│   ├── django-patterns/
-│   ├── django-testing/
-│   └── git-conventions/
-└── agents/
-    ├── django-dev.md
-    ├── django-analyzer.md
-    └── python-django-reviewer.md
+├── .claude-plugin/
+│   ├── plugin.json        # manifesto do plugin
+│   └── marketplace.json   # marketplace que lista o plugin
+├── .github/workflows/      # validação automática do plugin
+├── skills/                # uma pasta por skill, com SKILL.md
+├── agents/                # um .md por agent
+├── ONBOARDING.md          # setup e fluxo de trabalho
+└── TESTING.md             # roteiro de testes de disparo
 ```
 
-## Instalação em nova máquina
+## Instalação
+
+Em qualquer sessão do Claude Code (terminal ou aba Code do Claude Desktop):
+
+```
+/plugin marketplace add yuriarantes/shield
+/plugin install shield@yuriarantes-shield
+```
+
+Ou pelo terminal:
+
+```bash
+claude plugin marketplace add yuriarantes/shield
+claude plugin install shield@yuriarantes-shield
+```
+
+## Atualizar
+
+```
+/plugin marketplace update yuriarantes-shield
+```
+
+Depois rode `/reload-plugins` ou abra uma nova sessão.
+
+## Publicar uma mudança
+
+1. Edite as skills ou agents numa branch e abra um PR. O GitHub Actions roda
+   `claude plugin validate .`.
+2. Suba o `version` em `.claude-plugin/plugin.json`. Sem isso, o Claude Code
+   pode não baixar a nova versão.
+3. Depois do merge, rode `/plugin marketplace update yuriarantes-shield` em cada máquina.
+4. Rode o roteiro de [TESTING.md](TESTING.md) para conferir se tudo continua disparando.
+
+## Desenvolver localmente
 
 ```bash
 git clone https://github.com/yuriarantes/shield
-cd shield
-chmod +x scripts/package_all.sh
-./scripts/package_all.sh
-for f in dist/*.skill; do claude skill install "$f"; done
+claude plugin validate ./shield
+claude --plugin-dir ./shield   # testa sem instalar
 ```

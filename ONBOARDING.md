@@ -8,48 +8,33 @@
 
 ### 1.1 Pré-requisitos
 
-```bash
-# Claude Code instalado
-npm install -g @anthropic/claude-code
+- Claude Desktop instalado (a aba Code já traz o Claude Code). Para usar no
+  terminal também: `npm install -g @anthropic-ai/claude-code`.
+- `gh` CLI para PRs: `brew install gh && gh auth login`.
 
-# gh CLI (para PRs)
-brew install gh
-gh auth login
+### 1.2 Instalar o plugin Shield
+
+Em uma sessão do Claude Code (terminal ou aba Code do Claude Desktop):
+
+```
+/plugin marketplace add yuriarantes/shield
+/plugin install shield@yuriarantes-shield
 ```
 
-### 1.2 Clonar e instalar
-
-```bash
-git clone https://github.com/yuriarantes/shield
-cd shield
-
-# instalar skills
-chmod +x scripts/package_all.sh
-./scripts/package_all.sh
-for f in dist/*.skill; do claude skill install "$f"; done
-
-# instalar agents
-chmod +x scripts/install_agents.sh
-./scripts/install_agents.sh
-```
+Não precisa clonar o repo nem rodar scripts.
 
 ### 1.3 Verificar instalação
 
 ```bash
-# listar skills instaladas
-claude skill list
-
-# listar agents disponíveis
-ls ~/.claude/agents/
+claude plugin details shield
 ```
 
-Esperado:
+Esperado em `Component inventory`:
 ```
-skills: python-code-standards, django-models, django-views-and-serializers,
-        django-settings-and-env, django-patterns, django-testing, git-conventions
-
-agents: django-dev, django-analyzer, django-documenter,
-        django-reviewer, git-commit, task-planner
+Skills (7)  django-models, django-patterns, django-settings-and-env, django-testing,
+            django-views-and-serializers, git-conventions, python-code-standards
+Agents (6)  django-analyzer, django-dev, django-documenter, git-commit,
+            python-django-reviewer, task-planner
 ```
 
 ---
@@ -79,7 +64,7 @@ docker compose up -d
 ### 2.3 Ler o CLAUDE.md do projeto
 
 Antes de qualquer coisa, leia o `CLAUDE.md` na raiz do projeto — ele tem
-convenções específicas que se sobrepõem às skills genéricas do my-agents.
+convenções específicas que se sobrepõem às skills genéricas do Shield.
 
 ```bash
 cat CLAUDE.md
@@ -115,7 +100,7 @@ git-commit → commit + PR
 
 **Passo 1 — Planejar**
 ```
-/task-planner
+Use o agent shield:task-planner.
 
 Tenho essa task: [descrição da task]
 Contexto: [link Monday / Jira / descrição]
@@ -131,7 +116,7 @@ O task-planner vai:
 
 **Passo 2 — Investigar o código existente**
 ```
-/django-analyzer
+Use o agent shield:django-analyzer.
 
 Antes de implementar [feature], analise os módulos relacionados:
 - [app/módulo 1]
@@ -148,7 +133,7 @@ O analyzer vai:
 
 **Passo 3 — Implementar**
 ```
-/django-dev
+Use o agent shield:django-dev.
 
 Implemente [descrição clara da subtask].
 
@@ -167,7 +152,7 @@ O django-dev vai:
 
 **Passo 4 — Revisar**
 ```
-/python-django-reviewer
+Use o agent shield:python-django-reviewer.
 
 Revise as mudanças recentes antes do PR.
 ```
@@ -181,7 +166,7 @@ O reviewer vai:
 
 **Passo 5 — Commitar**
 ```
-/git-commit
+Use o agent shield:git-commit.
 
 Commite as mudanças.
 ```
@@ -209,16 +194,9 @@ O git-commit vai:
 
 ## 5. Atualizar skills e agents
 
-Quando o repositório my-agents for atualizado:
+Depois de dar push no repo Shield:
 
-```bash
-cd shield
-git pull
-
-# reinstalar skills
-./scripts/package_all.sh
-for f in dist/*.skill; do claude skill install "$f"; done
-
-# reinstalar agents
-./scripts/install_agents.sh
+```
+/plugin marketplace update yuriarantes-shield
+/reload-plugins
 ```

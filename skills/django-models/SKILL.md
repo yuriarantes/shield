@@ -1,12 +1,10 @@
 ---
 name: django-models
 description: >
-  OBRIGATÓRIO para qualquer tarefa envolvendo models Django em projetos JSM.
-  Consulte SEMPRE antes de criar, editar, revisar ou discutir models Django —
-  incluindo campos, Meta, mixins, enums, managers, histórico ou índices.
-  Use também ao revisar PRs, ao detectar ausência de help_text, db_comment,
-  db_table_comment, type hints em __str__, enums inline, ou models sem
-  StandardModelMixin. Nunca crie ou modifique um model sem consultar esta skill.
+  Padrões para models Django: StandardModelMixin, help_text, db_comment, enums,
+  managers, índices, migrations e SQL raw. Use ao criar, editar ou revisar
+  models.py, um arquivo em models/, uma migration, campos, Meta ou queries SQL
+  raw, e ao planejar mudanças de schema.
 ---
 
 # Django Models — Convenções JSM

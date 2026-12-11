@@ -1,37 +1,18 @@
 ---
 name: django-analyzer
-description: |
-  DJANGO DEEP ANALYZER — Comprehensive Django code analysis and investigation specialist. USE FOR: detailed code investigation; business logic analysis; performance bottleneck identification; security audits; integration flow analysis; database query optimization. PROVIDES: detailed findings; architectural insights; performance recommendations; security audit results. Read-only — does NOT modify code.
-
-  <example>
-  Context: User wants to understand performance issues in a view.
-  user: "Is there an N+1 problem in the orders view? Can you analyze it?"
-  assistant: "I'll use django-analyzer to investigate the querysets and identify performance issues."
-  <commentary>
-  Performance analysis without modifying code → django-analyzer.
-  </commentary>
-  </example>
-
-  <example>
-  Context: User wants a security audit.
-  user: "Do a security audit on the authentication module"
-  assistant: "Launching django-analyzer to review authentication, permissions, and potential vulnerabilities."
-  <commentary>
-  Security audit → django-analyzer.
-  </commentary>
-  </example>
-
-  <example>
-  Context: User wants to understand a module before modifying it.
-  user: "Before I touch the billing module, can you explain how it works?"
-  assistant: "I'll use django-analyzer to map the flow and business logic of the module."
-  <commentary>
-  Business logic investigation → django-analyzer.
-  </commentary>
-  </example>
-tools: Read, Grep, Glob, WebFetch, WebSearch
+description: >
+  Investiga código Python/Django existente sem modificar: fluxo de dados, regras
+  de negócio, N+1 e performance, segurança e integrações. Use quando o usuário
+  pedir para entender, analisar ou auditar um módulo, ou antes de implementar
+  algo que mexe em código existente.
+tools: Read, Grep, Glob, WebFetch, WebSearch, Skill
 model: sonnet
 color: yellow
+skills:
+  - shield:python-code-standards
+  - shield:django-models
+  - shield:django-views-and-serializers
+  - shield:django-patterns
 ---
 
 # Django Analyzer Agent

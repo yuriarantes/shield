@@ -1,13 +1,10 @@
 ---
 name: git-conventions
 description: >
-  OBRIGATÓRIO para qualquer operação git em projetos JSM: commits, branches,
-  push e PRs. Consulte SEMPRE antes de escrever uma mensagem de commit, criar
-  uma branch, fazer push ou abrir um PR. Use também ao detectar commits sem
-  Co-Authored-By, mensagens sem tipo Conventional Commits, subject lines acima
-  de 72 caracteres, body lines acima de 100 caracteres, git add -A ou git add .,
-  --no-verify, --force em main, ou commits sem confirmação do usuário.
-  Nunca faça commit sem consultar esta skill.
+  Convenções git: Conventional Commits, mensagem via HEREDOC, Co-Authored-By,
+  limites de linha, staging seletivo (nunca git add -A), proibição de
+  --no-verify e force push em main, branches e PRs. Use antes de qualquer
+  commit, criação de branch, push ou abertura de PR.
 ---
 
 # Git Conventions — JSM

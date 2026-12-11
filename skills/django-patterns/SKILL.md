@@ -1,13 +1,10 @@
 ---
 name: django-patterns
 description: >
-  OBRIGATÓRIO para qualquer tarefa envolvendo eventos, mensageria ou padrões
-  arquiteturais avançados em projetos JSM. Consulte SEMPRE ao implementar
-  Outbox Pattern, STOMP/RabbitMQ, cronjobs, consumers pubsub ou integrações
-  com APIs externas. Use também ao detectar bulk_create em models com @publish
-  sem garantia de eventos, if/elif em consumers em vez de pipeline declarativo,
-  cronjobs sem BaseProcessor, ou dicts sem TypedDict para respostas externas.
-  Nunca implemente eventos ou mensageria sem consultar esta skill.
+  Padrões de arquitetura Django: Outbox, eventos com @publish, STOMP/RabbitMQ,
+  consumers, cronjobs com BaseProcessor, Strategy, pipeline de validações e
+  TypedDict para respostas de APIs externas. Use ao implementar ou revisar
+  mensageria, eventos, consumers, jobs agendados ou clientes de APIs externas.
 ---
 
 # Django Patterns — Convenções JSM

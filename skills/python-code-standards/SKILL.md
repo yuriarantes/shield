@@ -1,12 +1,10 @@
 ---
 name: python-code-standards
 description: >
-  OBRIGATÓRIO para qualquer código Python escrito ou revisado em projetos JSM.
-  Consulte SEMPRE antes de escrever qualquer função, método ou módulo Python.
-  Use também ao detectar f-strings em qualquer contexto, .format() em strings,
-  funções sem type hints, imports desorganizados ou órfãos, commits sem
-  confirmação do usuário, ou mensagens de commit com linhas acima de 100
-  caracteres. Esta skill se aplica a TODO código Python — sem exceções.
+  Padrões de código Python do Yuri (JSM): type hints, strings sem f-string nem
+  .format(), organização de imports, exceções sem bare except, mutable defaults
+  e segredos. Use sempre que for escrever, editar ou revisar qualquer arquivo
+  .py, mesmo pequeno, e ao refatorar funções, métodos ou módulos Python.
 ---
 
 # Python Code Standards — JSM

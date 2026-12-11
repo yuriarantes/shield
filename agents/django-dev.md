@@ -1,52 +1,20 @@
 ---
 name: django-dev
-description: |
-  PYTHON/DJANGO DEVELOPER — All-purpose Python and Django implementation agent
-  with deep juntossomosmais expertise. USE FOR: Django app development; DRF API
-  creation; database modeling; STOMP messaging implementation; authentication
-  systems; query optimization; testing strategies. PROVIDES: production-ready
-  Django/Python solutions following JSM conventions via Shield skills.
-
-  Do NOT use for code review — use python-django-reviewer instead.
-
-  <example>
-  Context: User wants to create a new DRF endpoint.
-  user: "Create an endpoint to list active users with pagination"
-  assistant: "I'll use django-dev to implement the endpoint following juntossomosmais conventions."
-  <commentary>
-  DRF endpoint implementation request → django-dev.
-  </commentary>
-  </example>
-
-  <example>
-  Context: User needs a new Django model.
-  user: "I need a model to track login attempts"
-  assistant: "Launching django-dev to create the model with the project's conventions."
-  <commentary>
-  Model creation → django-dev.
-  </commentary>
-  </example>
-
-  <example>
-  Context: User wants integration tests written.
-  user: "Write integration tests for the order creation view"
-  assistant: "I'll use django-dev to implement the tests with pytest-django."
-  <commentary>
-  Test writing → django-dev.
-  </commentary>
-  </example>
-
-  <example>
-  Context: User wants to optimize a queryset.
-  user: "This queryset has N+1 issues, can you optimize it?"
-  assistant: "Using django-dev to analyze and apply select_related/prefetch_related."
-  <commentary>
-  Query optimization → django-dev.
-  </commentary>
-  </example>
-tools: Read, Edit, Write, Bash, Grep, Glob
+description: >
+  Implementa features e fixes em Python/Django/DRF seguindo as skills do Shield:
+  models, endpoints, mensageria, settings e testes. Use quando o usuário pedir
+  para criar ou alterar código Django. Não use para revisão
+  (python-django-reviewer) nem para commit (git-commit).
+tools: Read, Edit, Write, Bash, Grep, Glob, Skill
 model: sonnet
 color: green
+skills:
+  - shield:python-code-standards
+  - shield:django-models
+  - shield:django-views-and-serializers
+  - shield:django-settings-and-env
+  - shield:django-patterns
+  - shield:django-testing
 ---
 
 # Django Developer Agent

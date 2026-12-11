@@ -1,13 +1,11 @@
 ---
 name: django-settings-and-env
 description: >
-  OBRIGATÓRIO para qualquer tarefa envolvendo settings, variáveis de ambiente
-  ou logging em projetos JSM. Consulte SEMPRE ao criar ou editar settings.py,
-  adicionar variáveis de ambiente, configurar integrações externas ou escrever
-  qualquer instrução de log. Use também ao detectar os.getenv fora de
-  settings.py, variáveis críticas sem getenv_or_raise_exception, logging com
-  f-string, logger.error() dentro de except, ou ausência de RedactingFilter.
-  Nunca escreva logging ou configuração de env sem consultar esta skill.
+  Padrões para settings, variáveis de ambiente e logging em Django: os.getenv só
+  em settings, getenv_or_raise_exception, PII, RedactingFilter e logger em
+  except. Use ao editar settings.py, .env, .env.example, adicionar uma variável
+  de ambiente, configurar integração externa ou escrever qualquer chamada de
+  log.
 ---
 
 # Django Settings & Env — Convenções JSM

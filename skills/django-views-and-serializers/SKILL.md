@@ -1,13 +1,10 @@
 ---
 name: django-views-and-serializers
 description: >
-  OBRIGATÓRIO para qualquer tarefa envolvendo views ou serializers DRF em
-  projetos JSM. Consulte SEMPRE antes de criar ou editar ViewSets, APIViews,
-  serializers, permissões, autenticação ou paginação. Use também ao detectar
-  lógica de negócio em views, N+1 em querysets, uso de reverse() em testes,
-  status codes como inteiros raw (200, 404), declaração desnecessária de
-  authentication_classes, ou ausência de select_related/prefetch_related.
-  Nunca implemente um endpoint sem consultar esta skill.
+  Padrões para views e serializers DRF: views finas, N+1,
+  select_related/prefetch_related, status codes, auth, permissões, paginação e
+  get_object_or_404. Use ao criar, editar ou revisar views.py, serializers.py,
+  urls.py, ViewSets, APIViews ou qualquer endpoint REST.
 ---
 
 # Django Views & Serializers — Convenções JSM

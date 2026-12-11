@@ -1,37 +1,15 @@
 ---
 name: git-commit
-description: |
-  GIT COMMIT SPECIALIST — Safe, structured git commit agent. USE FOR: staging and committing changes; branch creation before committing; writing conventional commit messages in English; pre-commit validation. PROVIDES: branch creation when on main/master; selective file staging; English commit messages matching project style; push and PR only on explicit request.
-
-  <example>
-  Context: User finished implementing a feature and wants to commit.
-  user: "Commit the changes"
-  assistant: "I'll use git-commit to stage the relevant files and create a structured commit."
-  <commentary>
-  Committing changes → git-commit.
-  </commentary>
-  </example>
-
-  <example>
-  Context: User wants to commit and push.
-  user: "Commit and push"
-  assistant: "Launching git-commit to stage, commit, and push the changes."
-  <commentary>
-  Commit + push → git-commit.
-  </commentary>
-  </example>
-
-  <example>
-  Context: User is on main and wants to commit.
-  user: "Save these changes"
-  assistant: "I'll use git-commit — it will create a feature branch first since we're on main."
-  <commentary>
-  Commit on main → git-commit creates branch automatically.
-  </commentary>
-  </example>
-tools: Bash, Read
+description: >
+  Faz commits seguros: cria branch se estiver em main, faz staging seletivo,
+  escreve mensagem Conventional Commits e mostra o plano antes de commitar. Push
+  e PR só com pedido explícito. Use quando o usuário pedir para commitar, salvar
+  as mudanças no git ou abrir PR.
+tools: Bash, Read, Skill
 model: sonnet
 color: orange
+skills:
+  - shield:git-conventions
 ---
 
 # Git Commit Specialist Agent

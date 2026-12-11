@@ -6,28 +6,57 @@
 
 ## 1. Nova máquina — setup inicial
 
-### 1.1 Pré-requisitos
+### 1.1 Instalação no Windows (PowerShell) — caminho testado
 
-- Claude Desktop instalado (a aba Code já traz o Claude Code). Para usar no
-  terminal também: `npm install -g @anthropic-ai/claude-code`.
-- `gh` CLI para PRs: `brew install gh && gh auth login`.
+O repo `shield` é privado, então a máquina precisa de credenciais do GitHub.
+Pelo `/plugin` do Claude Desktop os erros não aparecem; por isso instale pelo
+PowerShell, que mostra o que deu errado.
 
-### 1.2 Instalar o plugin Shield
+```powershell
+# 1. ferramentas (feche e reabra o PowerShell depois)
+winget install --id Git.Git -e
+winget install --id GitHub.cli -e
+winget install Anthropic.ClaudeCode
 
-Em uma sessão do Claude Code (terminal ou aba Code do Claude Desktop):
+# 2. login no GitHub e git usando esse login
+gh auth login
+gh auth setup-git
 
+# 3. clonar plugins por HTTPS (evita travar em chave SSH com passphrase)
+[Environment]::SetEnvironmentVariable("CLAUDE_CODE_PLUGIN_PREFER_HTTPS", "1", "User")
+$env:CLAUDE_CODE_PLUGIN_PREFER_HTTPS = "1"
+
+# 4. adicionar o marketplace e instalar
+claude plugin install shield --marketplace yuriarantes/shield
 ```
-/plugin marketplace add yuriarantes/shield
-/plugin install shield@yuriarantes-shield
+
+Esperado: `Installed plugin: shield@yuriarantes-shield (scope: user)`.
+Depois feche e reabra o Claude Desktop: Desktop e terminal usam as mesmas
+configurações, então o plugin aparece nos dois.
+
+Se `gh` ou `claude` não forem reconhecidos logo após o `winget`, atualize o PATH
+da janela atual:
+
+```powershell
+$env:Path = [Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [Environment]::GetEnvironmentVariable("Path","User")
 ```
 
-Não precisa clonar o repo nem rodar scripts.
+### 1.2 Instalação no macOS / Linux
+
+```bash
+brew install gh && gh auth login   # ou o gerenciador de pacotes da distro
+curl -fsSL https://claude.ai/install.sh | bash
+claude plugin install shield --marketplace yuriarantes/shield
+```
 
 ### 1.3 Verificar instalação
 
 ```bash
 claude plugin details shield
 ```
+
+Ou, numa sessão nova do Desktop, digite `/shield` na caixa de mensagem: as
+skills aparecem como sugestões (`/shield:django-models`, ...).
 
 Esperado em `Component inventory`:
 ```

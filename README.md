@@ -34,8 +34,11 @@ shield/
 ├── .claude-plugin/
 │   ├── plugin.json        # manifesto do plugin
 │   └── marketplace.json   # marketplace que lista o plugin
+├── .github/workflows/      # validação automática do plugin
 ├── skills/                # uma pasta por skill, com SKILL.md
-└── agents/                # um .md por agent
+├── agents/                # um .md por agent
+├── ONBOARDING.md          # setup e fluxo de trabalho
+└── TESTING.md             # roteiro de testes de disparo
 ```
 
 ## Instalação
@@ -61,6 +64,15 @@ claude plugin install shield@yuriarantes-shield
 ```
 
 Depois rode `/reload-plugins` ou abra uma nova sessão.
+
+## Publicar uma mudança
+
+1. Edite as skills ou agents numa branch e abra um PR. O GitHub Actions roda
+   `claude plugin validate .`.
+2. Suba o `version` em `.claude-plugin/plugin.json`. Sem isso, o Claude Code
+   pode não baixar a nova versão.
+3. Depois do merge, rode `/plugin marketplace update yuriarantes-shield` em cada máquina.
+4. Rode o roteiro de [TESTING.md](TESTING.md) para conferir se tudo continua disparando.
 
 ## Desenvolver localmente
 

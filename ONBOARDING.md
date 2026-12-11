@@ -8,14 +8,9 @@
 
 ### 1.1 Pré-requisitos
 
-```bash
-# Claude Code instalado
-npm install -g @anthropic/claude-code
-
-# gh CLI (para PRs)
-brew install gh
-gh auth login
-```
+- Claude Desktop instalado (a aba Code já traz o Claude Code). Para usar no
+  terminal também: `npm install -g @anthropic-ai/claude-code`.
+- `gh` CLI para PRs: `brew install gh && gh auth login`.
 
 ### 1.2 Instalar o plugin Shield
 

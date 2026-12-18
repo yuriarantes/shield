@@ -111,7 +111,14 @@ console.log("criando usuário", email, senha);
 
 ---
 
-## 8. Formatação e lint
+## 8. Commits
+
+Regras de commit (formato, autorização, limites de linha) vivem na skill
+`git-conventions`. Não duplique aqui.
+
+---
+
+## 9. Formatação e lint
 
 `npm run lint` sem erros nem avisos. Arquivos gerados (tipos do banco,
 `cloudflare-env.d.ts`, `.open-next/`) ficam no `globalIgnores` do ESLint.

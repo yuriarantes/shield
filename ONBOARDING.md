@@ -8,7 +8,6 @@
 
 ### 1.1 Instalação no Windows (PowerShell) — caminho testado
 
-O repo `shield` é privado, então a máquina precisa de credenciais do GitHub.
 Pelo `/plugin` do Claude Desktop os erros não aparecem; por isso instale pelo
 PowerShell, que mostra o que deu errado.
 

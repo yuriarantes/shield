@@ -120,8 +120,9 @@ git add .
 ```
 
 Nunca adicione:
-- `.env`, `.env.*` — secrets
-- `*.pyc`, `__pycache__/` — artefatos de build
+- `.env`, `.env.*` — secrets (exceto `.env.example`, que vai sem valores reais)
+- Artefatos de build: `*.pyc`, `__pycache__/` (Python); `node_modules/`, `.next/`,
+  `.open-next/`, `.wrangler/`, `supabase/.temp/` (Next.js/Supabase)
 - Arquivos de credenciais ou config sensível
 
 ---
@@ -202,10 +203,11 @@ git log --oneline -3  # confirma o commit criado
 - [ ] Usuário pediu explicitamente o commit
 - [ ] Branch criada se estava em main/master
 - [ ] Arquivos staged por nome — sem `git add -A` ou `git add .`
-- [ ] Nenhum `.env`, `*.pyc` ou secret incluído
+- [ ] Nenhum `.env`, artefato de build ou secret incluído
 - [ ] Tipo Conventional Commits correto
 - [ ] Subject line ≤ 72 caracteres, modo imperativo, sem ponto final
 - [ ] Body lines ≤ 100 caracteres
 - [ ] `Co-Authored-By` incluído
 - [ ] HEREDOC usado para a mensagem
-- [ ] pre-commit passou sem `--no-verify`
+- [ ] Hooks e checagens do projeto passaram sem `--no-verify` (pre-commit no
+      Python; `npm run lint` no Next.js)

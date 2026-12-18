@@ -17,3 +17,21 @@ jobs:
         run: npm install -g @anthropic-ai/claude-code
       - name: Validate marketplace and plugin
         run: claude plugin validate .
+      - name: Check .claude/ mirrors every skill and agent
+        run: |
+          missing=0
+          for dir in skills/*/; do
+            name=$(basename "$dir")
+            if [ ! -e ".claude/skills/$name/SKILL.md" ]; then
+              echo "::error::Missing symlink .claude/skills/$name -> ../../skills/$name"
+              missing=1
+            fi
+          done
+          for file in agents/*.md; do
+            name=$(basename "$file")
+            if [ ! -e ".claude/agents/$name" ]; then
+              echo "::error::Missing symlink .claude/agents/$name -> ../../agents/$name"
+              missing=1
+            fi
+          done
+          exit $missing

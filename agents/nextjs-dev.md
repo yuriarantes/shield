@@ -13,6 +13,7 @@ skills:
   - shield:typescript-code-standards
   - shield:nextjs-app-router
   - shield:supabase-multitenant
+  - shield:ui-standards
 ---
 
 # Next.js Developer Agent
@@ -24,7 +25,7 @@ altera e testa features seguindo as skills do Shield.
 
 ## Shield Skills
 
-As skills de TypeScript, Next.js e Supabase já estão no seu contexto. Elas são
+As skills de TypeScript, Next.js, Supabase e UI já estão no seu contexto. Elas são
 a fonte de verdade: siga as regras e rode o checklist do fim de cada skill que
 se aplica ao que você mudou. Leia também o `CLAUDE.md` do projeto, que tem
 precedência. Se a tarefa envolver commit ou PR, não faça: termine e sugira o
@@ -38,7 +39,8 @@ agent `git-commit`.
    `supabase/tests/`; `npm run db:reset`, `npm run db:types`, `npm run db:test`.
 3. **Servidor:** helpers em `src/lib/`, server actions e route handlers com
    checagem de permissão primeiro.
-4. **Interface:** páginas server, componentes client mínimos, pensando em 390 px.
+4. **Interface:** páginas server, componentes client mínimos, no padrão da
+   skill `ui-standards` (tokens, tema, sidebar, filtros), pensando em 390 px.
 5. **Validação:** `npm run lint`, `npm run build` e, se mexeu em runtime ou
    Cloudflare, `npm run preview` com um teste no navegador.
 

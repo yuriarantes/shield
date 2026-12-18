@@ -38,6 +38,14 @@ Num projeto Next.js + Supabase:
 | "Cria a tabela de vendas com RLS" | `shield:supabase-multitenant` | |
 | "O funcionário está vendo dados de outra empresa" | `shield:supabase-multitenant` | |
 
+Interface (qualquer stack):
+
+| Prompt | Esperado | OK? |
+|--------|----------|-----|
+| "Adiciona modo escuro no sistema" | `shield:ui-standards` | |
+| "O campo de data do filtro está cortado no celular" | `shield:ui-standards` | |
+| "Deixa o admin escolher a cor principal da empresa" | `shield:ui-standards` | |
+
 ## Agents
 
 | Prompt | Esperado | OK? |
@@ -50,6 +58,8 @@ Num projeto Next.js + Supabase:
 | "Commita e abre o PR" | `shield:git-commit` | |
 | "Implementa a tela de vendas" (projeto Next.js) | `shield:nextjs-dev` | |
 | "Revisa minhas mudanças antes do PR" (projeto Next.js) | `shield:nextjs-reviewer` | |
+| "Coloca o menu de módulos na lateral" | `shield:frontend-dev` | |
+| "Adequa esse front ao padrão de interface do Shield" | `shield:frontend-dev` | |
 
 ## Testes negativos
 

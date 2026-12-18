@@ -16,6 +16,7 @@
 | `typescript-code-standards` | strict sem any, tipos gerados do banco, env centralizado, segredos, erros, logs |
 | `nextjs-app-router` | Server Components, server actions com permissão, proxy de sessão, formulários, Cloudflare/OpenNext, PWA |
 | `supabase-multitenant` | Migrations pelo CLI, empresa_id + RLS, FKs compostas, schema privado, permissões por papel, testes de RLS |
+| `ui-standards` | Padrão de interface para qualquer stack: tokens de cor, claro/escuro, cores do admin, módulos na sidebar, filtros responsivos |
 
 ## Agents
 
@@ -29,8 +30,9 @@
 | `git-commit` | Commitar e abrir PR |
 | `nextjs-dev` | Implementar feature ou fix em Next.js + Supabase |
 | `nextjs-reviewer` | Revisar código Next.js + Supabase antes do PR |
+| `frontend-dev` | Criar ou ajustar telas no padrão de UI, em qualquer stack |
 
-Os agents `task-planner` e `git-commit` servem para as duas stacks.
+Os agents `task-planner`, `git-commit` e `frontend-dev` servem para todas as stacks.
 
 Dentro do plugin, skills e agents ganham o prefixo `shield:` (ex.: `shield:django-dev`).
 

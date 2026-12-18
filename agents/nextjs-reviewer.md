@@ -13,6 +13,7 @@ skills:
   - shield:typescript-code-standards
   - shield:nextjs-app-router
   - shield:supabase-multitenant
+  - shield:ui-standards
 ---
 
 # Next.js Reviewer
@@ -31,7 +32,9 @@ regras que contradigam as skills ou o `CLAUDE.md` do projeto.
 4. Prioridade máxima: **vazamento entre empresas e permissões**. Para cada
    tabela, action ou route handler novo, confirme RLS, checagem de permissão e
    uso da chave secreta só depois dela.
-5. Use Bash só para leitura (git, grep, `npm run lint`, `npm run db:test`).
+5. Se mudou interface, aplique o checklist de UI de `ui-standards`: cores
+   fixas, tema, filtros e telas largas no celular.
+6. Use Bash só para leitura (git, grep, `npm run lint`, `npm run db:test`).
    Nunca edite arquivos.
 
 ## Formato

@@ -4,15 +4,16 @@ description: >
   Padrão de interface do Shield para qualquer stack (Next.js, Django templates,
   React, HTML): tokens de cor em variáveis CSS, modo claro/escuro, cores
   configuráveis pelo admin da empresa, módulos na barra lateral, filtros
-  responsivos e tabelas no celular. Use ao criar ou alterar telas, layouts,
-  componentes, CSS/Tailwind, templates HTML, menus, filtros ou listagens, e ao
+  responsivos, tabelas no celular e formulários de cadastro/edição em modal.
+  Use ao criar ou alterar telas, layouts, componentes, CSS/Tailwind, templates
+  HTML, menus, filtros, listagens, formulários, modais ou confirmações, e ao
   revisar qualquer mudança de interface.
 ---
 
 # Padrão de interface (UI)
 
 Vale para todo front, independente da tecnologia. Se o projeto ainda não tem
-alguma peça (tokens, tema, sidebar, filtros), implante-a seguindo a seção 8
+alguma peça (tokens, tema, sidebar, filtros), implante-a seguindo a seção 9
 antes de construir a tela. Código em inglês; textos da tela em português.
 
 ---
@@ -236,7 +237,211 @@ quebra ou `min-width: auto` em grid/flex. A regra:
 
 ---
 
-## 7. Acessibilidade e acabamento
+## 7. Formulários de criação e edição
+
+### 7.1 Modal ou página própria
+
+Telas de listagem (usuários, empresas, produtos...) **não** têm formulário de
+cadastro fixo na página. O cabeçalho da lista tem um botão primário
+**`Novo <entidade>`** ("Novo usuário", "Nova empresa") que abre o
+formulário. Editar um item abre o **mesmo** formulário, já preenchido.
+
+| Formulário | Onde abre |
+|------------|-----------|
+| Curto: até ~6–8 campos, sem upload de várias imagens, uma etapa | Modal (`<dialog>`) sobre a lista |
+| Longo, com várias etapas, várias imagens ou seções (ex.: produto com fotos) | Página própria: `/<entidade>/new` e `/<entidade>/[id]/edit` |
+
+- Um componente de formulário por entidade, usado para criar e editar (recebe o
+  item ou nada). Título: "Novo produto" / "Editar produto"; botão: "Criar" /
+  "Salvar".
+- Na dúvida, ou se o formulário tende a crescer, use página própria.
+- O modal de edição pode ter URL (`?edit=<id>` ou rota interceptada no Next.js)
+  para abrir por link e fechar no "voltar" do navegador. Opcional, mas se
+  existir, fechar o modal limpa o parâmetro.
+
+### 7.2 Responsivo
+
+| Largura | Comportamento |
+|---------|---------------|
+| ≥ 640 px | Modal centralizado, largura até 32rem (40rem se tiver 2 colunas), altura até 90vh; só o corpo rola. |
+| < 640 px | Tela cheia (ou bottom sheet ocupando quase tudo). Cabeçalho com título e X no topo; rodapé com "Cancelar" e o botão de salvar **sempre visível**, fixo embaixo. |
+
+Campos em uma coluna no celular. Nada de largura fixa em px (mesmas regras da
+seção 5).
+
+### 7.3 Acessibilidade
+
+Prefira o `<dialog>` nativo aberto com `showModal()`: ele já dá fundo inerte,
+`Esc` e camada no topo. Se usar uma biblioteca (Radix/shadcn `Dialog`, Headless
+UI), ela tem que fazer o mesmo.
+
+- Foco preso dentro do modal enquanto aberto; ao abrir, foco no primeiro campo.
+- Fecha com `Esc` e com o botão X (`aria-label="Fechar"`).
+- Ao fechar, o foco volta ao botão que abriu (guarde a referência e chame
+  `focus()`; não dependa só do navegador).
+- `aria-labelledby` apontando para o título; `aria-describedby` se houver texto
+  de ajuda.
+- Clique no fundo **não** fecha formulário (perde dados sem querer). Pode
+  fechar o modal de confirmação.
+- Animação de entrada respeita `prefers-reduced-motion`.
+
+### 7.4 Comportamento
+
+- **Salvar:** botão desabilitado e com "Salvando..." enquanto envia; um envio
+  por vez.
+- **Sucesso:** fecha o modal, atualiza a lista (revalidar/refetch, sem recarregar
+  a página) e mostra um toast curto ("Usuário criado.", "Alterações salvas.")
+  por ~4 s, com `role="status"`.
+- **Erro de validação:** fica dentro do modal, abaixo de cada campo
+  (`aria-invalid="true"` + `aria-describedby` para a mensagem), e o foco vai ao
+  primeiro campo com erro. Erro geral (rede, permissão) num alerta no topo do
+  modal (`role="alert"`). O modal nunca fecha com erro e nunca perde o que foi
+  digitado.
+- **Alterações não salvas:** se o formulário mudou, `Esc`, X ou "Cancelar"
+  pedem confirmação: "Descartar alterações?" com "Continuar editando"
+  (padrão) e "Descartar". Sem alterações, fecha direto.
+- A validação é sempre repetida no servidor; a do cliente é só conforto.
+
+### 7.5 Ações destrutivas e status
+
+- Desativar, excluir, cancelar etc. **não** ficam no formulário de edição como
+  botão comum: usam um modal de confirmação separado e pequeno
+  (`role="alertdialog"`), com o nome do item, a consequência e o verbo no botão
+  ("Desativar usuário", em `--color-danger`). Foco inicial em "Cancelar".
+- Exclusão irreversível ou em massa pede digitar o nome do item ou
+  "EXCLUIR".
+- Prefira desativar a excluir quando o item tem histórico.
+- Na lista, mostre o **status** do item como badge (Ativo / Inativo / Pendente),
+  com texto, não só cor. Não mostre indicador genérico de "salvo": o retorno do
+  salvamento é o toast.
+
+### 7.6 Exemplo: HTML/CSS com os tokens
+
+```html
+<header class="list-header">
+  <h1>Usuários</h1>
+  <button class="btn btn-primary" data-open="user-dialog">Novo usuário</button>
+</header>
+
+<dialog id="user-dialog" class="form-dialog" aria-labelledby="user-dialog-title">
+  <form method="dialog" class="form-dialog__form" novalidate>
+    <header class="form-dialog__header">
+      <h2 id="user-dialog-title">Novo usuário</h2>
+      <button type="button" class="btn-icon" data-close aria-label="Fechar">✕</button>
+    </header>
+    <div class="form-dialog__body">
+      <div role="alert" class="form-error" hidden></div>
+      <label for="user-name">Nome</label>
+      <input id="user-name" name="name" required aria-describedby="user-name-error">
+      <p id="user-name-error" class="field-error" hidden></p>
+      <!-- ... -->
+    </div>
+    <footer class="form-dialog__footer">
+      <button type="button" class="btn" data-close>Cancelar</button>
+      <button type="submit" class="btn btn-primary">Criar</button>
+    </footer>
+  </form>
+</dialog>
+
+<span class="badge badge-success">Ativo</span>
+<span class="badge badge-muted">Inativo</span>
+```
+
+```css
+.form-dialog {
+  width: min(100% - 2rem, 32rem);
+  max-height: 90vh;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+.form-dialog::backdrop { background: color-mix(in oklab, black 50%, transparent); }
+.form-dialog__form { display: flex; flex-direction: column; max-height: inherit; }
+.form-dialog__header,
+.form-dialog__footer {
+  display: flex; align-items: center; gap: 0.75rem; padding: 1rem 1.25rem;
+}
+.form-dialog__header { justify-content: space-between; border-bottom: 1px solid var(--color-border); }
+.form-dialog__footer { justify-content: flex-end; border-top: 1px solid var(--color-border); }
+.form-dialog__body { overflow-y: auto; padding: 1.25rem; display: grid; gap: 0.75rem; }
+.field-error { color: var(--color-danger); font-size: 0.875rem; }
+.form-error {
+  padding: 0.75rem; border-radius: 0.5rem; color: var(--color-danger);
+  background: color-mix(in oklab, var(--color-danger) 12%, var(--color-surface));
+}
+.btn-primary { background: var(--color-primary); color: var(--color-primary-fg); }
+.btn-danger { background: var(--color-danger); color: var(--color-surface); }
+.badge { padding: 0.125rem 0.5rem; border-radius: 999px; font-size: 0.75rem; }
+.badge-success {
+  color: var(--color-success);
+  background: color-mix(in oklab, var(--color-success) 15%, var(--color-surface));
+}
+.badge-muted { color: var(--color-text-muted); background: var(--color-surface-muted); }
+
+@media (max-width: 39.999rem) {          /* < 640 px: tela cheia */
+  .form-dialog {
+    width: 100%; max-width: none; height: 100dvh; max-height: none;
+    margin: 0; border: 0; border-radius: 0;
+  }
+  .form-dialog__form { height: 100%; }
+  .form-dialog__body { flex: 1; }
+  .form-dialog__footer { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+  .form-dialog__footer .btn { flex: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .form-dialog[open] { animation: dialog-in 150ms ease-out; }
+}
+@keyframes dialog-in { from { opacity: 0; transform: translateY(0.5rem); } }
+```
+
+```js
+// Abrir, devolver o foco e confirmar descarte de alterações
+function setupFormDialog(dialog) {
+  const form = dialog.querySelector("form");
+  let opener = null;
+  let dirty = false;
+
+  form.addEventListener("input", () => { dirty = true; });
+
+  async function requestClose() {
+    if (dirty && !(await confirmDiscard())) return; // modal "Descartar alterações?"
+    dialog.close();
+  }
+
+  dialog.addEventListener("cancel", (event) => { // Esc
+    event.preventDefault();
+    requestClose();
+  });
+  dialog.querySelectorAll("[data-close]").forEach((button) =>
+    button.addEventListener("click", requestClose));
+  dialog.addEventListener("close", () => {
+    form.reset();
+    dirty = false;
+    opener?.focus();
+  });
+
+  return function open(trigger) {
+    opener = trigger;
+    dialog.showModal();
+    form.querySelector("input, select, textarea")?.focus();
+  };
+}
+```
+
+`confirmDiscard()` abre o modal de confirmação da seção 7.5 e resolve `true`
+se o usuário escolher "Descartar" (não use `window.confirm`). No Next.js, o mesmo padrão vira um componente client
+`EntityFormDialog` com `useActionState` (seção 5 de `nextjs-app-router`): a
+server action devolve `{ ok }` ou `{ fieldErrors, error }`; com `ok`, o
+componente fecha, chama `router.refresh()` (a action já fez `revalidatePath`)
+e dispara o toast. Nos templates Django, o `<dialog>` acima com o formulário
+enviado por `fetch`; a resposta 400 traz os erros por campo para renderizar
+dentro do modal.
+
+---
+
+## 8. Acessibilidade e acabamento
 
 - Contraste WCAG AA: 4.5:1 para texto, 3:1 para ícones e bordas de campo, nos
   dois modos.
@@ -248,7 +453,7 @@ quebra ou `min-width: auto` em grid/flex. A regra:
 
 ---
 
-## 8. Implantando num projeto
+## 9. Implantando num projeto
 
 Ordem para um projeto novo ou que ainda não segue o padrão:
 
@@ -258,7 +463,9 @@ Ordem para um projeto novo ou que ainda não segue o padrão:
    das variáveis no layout.
 4. App shell: registro de módulos, sidebar, topo e gaveta do celular.
 5. Componente de filtros reutilizável (grid, painel no celular, chips, URL).
-6. Troque cores fixas das telas existentes por tokens (`grep -rE
+6. Componentes de formulário: `FormDialog`, `ConfirmDialog`, toast e badge de
+   status (seção 7).
+7. Troque cores fixas das telas existentes por tokens (`grep -rE
    "#[0-9a-fA-F]{3,6}|bg-(red|blue|gray|slate)-"` ajuda a achar).
 
 Onde cada peça fica:
@@ -281,4 +488,20 @@ Onde cada peça fica:
 - [ ] Filtros em grid com `min-width: 0`, sem largura fixa, label visível
 - [ ] Filtros no celular em painel com "Aplicar"/"Limpar"; estado na URL
 - [ ] Sem rolagem horizontal da página em 360, 390, 768, 1024 e 1440 px
+- [ ] Listagem sem formulário fixo; "Novo <entidade>" no cabeçalho abre o modal
+- [ ] Criar e editar usam o mesmo formulário; formulário longo em página própria
+- [ ] Modal com foco preso, `Esc` e X, foco devolvido, `aria-labelledby`
+- [ ] No celular (< 640 px) modal em tela cheia com o botão de salvar visível
+- [ ] Sucesso fecha, atualiza a lista e mostra toast; erros ficam junto dos campos
+- [ ] Fechar com alterações não salvas pede confirmação
+- [ ] Desativar/excluir com modal de confirmação separado; status em badge na lista
 - [ ] Foco visível, contraste AA, `aria-label` em botões de ícone
+
+---
+
+## Referências
+
+- [WAI-ARIA APG: Dialog (Modal) Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/)
+- [WAI-ARIA APG: Alert and Message Dialogs Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/alertdialog/)
+- [MDN: `<dialog>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog)
+- [MDN: `HTMLDialogElement`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLDialogElement) (`showModal()`, evento `cancel`)

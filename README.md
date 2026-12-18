@@ -16,7 +16,7 @@
 | `typescript-code-standards` | strict sem any, tipos gerados do banco, env centralizado, segredos, erros, logs |
 | `nextjs-app-router` | Server Components, server actions com permissão, proxy de sessão, formulários, Cloudflare/OpenNext, PWA |
 | `supabase-multitenant` | Migrations pelo CLI, empresa_id + RLS, FKs compostas, schema privado, permissões por papel, testes de RLS |
-| `ui-standards` | Padrão de interface para qualquer stack: tokens de cor, claro/escuro, cores do admin, módulos na sidebar, filtros responsivos |
+| `ui-standards` | Padrão de interface para qualquer stack: tokens de cor, claro/escuro, cores do admin, módulos na sidebar, filtros responsivos, formulários em modal |
 
 ## Agents
 

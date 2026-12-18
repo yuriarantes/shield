@@ -2,10 +2,10 @@
 name: nextjs-app-router
 description: >
   Convenções para apps Next.js (App Router) com Supabase hospedados no
-  Cloudflare via OpenNext: Server Components por padrão, server actions e route
-  handlers que checam permissão primeiro, proxy.ts de sessão, revalidação,
-  formulários, PWA e limites do Workers. Use ao criar ou alterar páginas,
-  layouts, componentes, server actions, route handlers ou proxy em Next.js.
+  Cloudflare Workers via vinext: Server Components por padrão, camada de acesso
+  a dados (DAL) com DTOs, server actions finas com validação Zod, proxy.ts de
+  sessão, revalidação, formulários, PWA e Workers. Use ao criar ou alterar
+  páginas, layouts, componentes, server actions, route handlers ou proxy em Next.js.
 ---
 
 # Next.js App Router
@@ -15,6 +15,12 @@ description: >
 O Next.js muda entre versões (ex.: no 16, `middleware.ts` virou `proxy.ts`;
 `params` e `searchParams` são `Promise`). Antes de usar uma API, confira em
 `node_modules/next/dist/docs/` e siga os avisos de depreciação do build.
+
+Use também as skills oficiais, que esta complementa: `workers-best-practices`
+([cloudflare/skills](https://github.com/cloudflare/skills)), `migrate-to-vinext`
+([cloudflare/vinext](https://github.com/cloudflare/vinext)) e `supabase`
+([supabase/agent-skills](https://github.com/supabase/agent-skills)). Esta skill
+fica só com o que é do Shield: multi-empresa, papéis, idioma e estrutura.
 
 ---
 
@@ -37,24 +43,47 @@ Busque em paralelo com `Promise.all` quando as consultas não dependem uma da ou
 
 ---
 
-## 3. Server actions e route handlers: permissão primeiro
+## 3. Camada de dados (DAL) e ações finas
 
-Toda server action e route handler começa conferindo quem chama
-(`obterPerfil()`, `exigirPermissao(...)`, `exigirDono()`), depois valida a
-entrada, e só então grava.
+Só `src/data/` fala com o banco. Cada função de lá é `server-only`, confere
+quem chama (`obterPerfil()`, `exigirPermissao(...)`, `exigirDono()`), filtra
+`empresa_id` explicitamente e devolve um DTO só com os campos que a tela usa.
+Server actions e route handlers são finos: validam a entrada com Zod e chamam a DAL.
+
+```
+src/
+  app/        páginas e actions finas
+  data/       DAL: sessao.ts, produtos.ts, usuarios.ts...
+  lib/        clientes Supabase, validacao.ts (Zod), utilitários sem acesso a dados
+```
 
 ```ts
+// src/data/produtos.ts
+import "server-only";
+export async function apagarProduto(id: string): Promise<Falha | null> {
+  const { empresa } = await exigirPermissao("apagar_produtos");   // 1. quem
+  const supabase = await createClient();                           // 2. sessão (RLS)
+  const { data, error } = await supabase.from("produtos").delete()
+    .eq("empresa_id", empresa.id).eq("id", id).select("id");       // 3. filtro explícito
+  return error || !data?.length ? { erro: "Não foi possível apagar o produto." } : null;
+}
+
+// src/app/(app)/produtos/actions.ts
 "use server";
 export async function apagarProduto(id: string): Promise<Estado> {
-  await exigirPermissao("apagar_produtos");   // 1. quem
-  const supabase = await createClient();        // 2. cliente com a sessão (RLS)
-  const { data, error } = await supabase.from("produtos").delete().eq("id", id).select("id");
-  if (error || !data?.length) return { erro: "Não foi possível apagar o produto." };
-  revalidatePath("/produtos");                  // 3. atualiza as telas afetadas
+  if (!idValido.safeParse(id).success) return { erro: "Dados inválidos." };  // valida
+  const falha = await produtos.apagarProduto(id);                              // delega
+  if (falha) return falha;
+  revalidatePath("/produtos");
   redirect("/produtos");
 }
 ```
 
+- Toda entrada vinda do navegador (FormData, argumentos de action, `[param]` da
+  rota) passa por um schema Zod antes da DAL. Mensagens em português
+  (`z.config(z.locales.pt())`). Para ids do Postgres use `z.guid()`.
+- O filtro explícito por `empresa_id` ajuda o Postgres a usar os índices; a RLS
+  continua sendo a garantia.
 - A checagem no app é para a interface; **a segurança de verdade é a RLS**
   (ver `supabase-multitenant`). Nunca dependa só de esconder botão.
 - Use o cliente com a sessão do usuário. O cliente com chave secreta só depois
@@ -68,8 +97,13 @@ export async function apagarProduto(id: string): Promise<Estado> {
 
 ## 4. Sessão no `proxy.ts`
 
-- O `proxy.ts` renova a sessão do Supabase (`getClaims`) e manda para `/login`
-  quem não está logado. Nada entre `createServerClient` e `getClaims`.
+- O `proxy.ts` é o único lugar que renova a sessão do Supabase (`getClaims`) e
+  manda para `/login` quem não está logado. Nada entre `createServerClient` e `getClaims`.
+- No `setAll(cookies, headers)` aplique também os `headers` (cache-control) na
+  resposta. Num redirect, copie os cookies renovados e esses headers para a
+  resposta do redirect, senão o usuário perde a sessão.
+- No servidor, identifique o usuário com `getClaims()` (valida o JWT). Use
+  `getUser()` só quando precisar de dado fresco do Auth. Nunca confie em `getSession()`.
 - Exclua do `matcher` arquivos estáticos, ícones e o manifest do PWA.
 - Rotas públicas ficam numa lista explícita.
 
@@ -84,13 +118,19 @@ export async function apagarProduto(id: string): Promise<Estado> {
 
 ---
 
-## 6. Cloudflare Workers (OpenNext)
+## 6. Cloudflare Workers (vinext)
 
-- Recursos do Cloudflare (R2, KV) via `getCloudflareContext({ async: true })`;
-  rode `npm run cf-typegen` após mudar `wrangler.jsonc`.
-- `cacheComponents` desligado: trava no runtime do Workers. Reavalie a cada
-  versão do OpenNext.
-- Teste no runtime real antes do PR: `npm run preview`.
+- Projetos novos usam [vinext](https://vinext.dev) (recomendação da Cloudflare);
+  OpenNext só em projetos existentes. Rode `npx vinext check` antes de migrar.
+- Configuração do Worker em `cloudflare.config.ts` (bindings, `placement` perto
+  do banco, `observability` com logs e traces). Segredos com `bindings.secret()`,
+  nunca no código.
+- Recursos do Cloudflare (R2, KV) via `import { env } from "cloudflare:workers"`.
+- Tipos: `cf workers types` (Worker) e `vinext typegen` (`PageProps`,
+  `RouteContext`) antes do `tsc`.
+- `cacheComponents` desligado: o suporte no vinext ainda é incompleto.
+- `npm run dev` já roda no workerd; teste o build com `npm run preview` antes do PR.
+- Versões de dependências fixas (`save-exact=true` no `.npmrc`).
 - Imagens privadas servidas por route handler que confere a empresa, com
   `cache-control: private, immutable` (nomes únicos).
 
@@ -108,9 +148,22 @@ export async function apagarProduto(id: string): Promise<Estado> {
 ## Checklist de revisão Next.js
 
 - [ ] `"use client"` só onde precisa; nada `server-only` em componente client
-- [ ] Toda server action/route handler checa permissão antes de qualquer escrita
+- [ ] Banco acessado só em `src/data/`, com checagem de permissão, filtro `empresa_id` e DTO
+- [ ] Toda action/route handler valida a entrada com Zod antes de chamar a DAL
+- [ ] Sessão via `getClaims()` no servidor; redirects do proxy preservam cookies
 - [ ] Chave secreta usada só após checagem de permissão
 - [ ] Escritas conferem se atingiram linha (`.select("id")`)
 - [ ] `revalidatePath` nas telas afetadas
 - [ ] Consultas independentes em paralelo; sem N+1 (use embeds do PostgREST)
 - [ ] Testado em 390 px e com `npm run preview`
+
+---
+
+## Referências
+
+- Next.js, [Data Security](https://nextjs.org/docs/app/guides/data-security) (DAL, DTOs, Server Actions)
+- Next.js, docs da versão instalada em `node_modules/next/dist/docs/`
+- Supabase, [Server-Side Auth for Next.js](https://supabase.com/docs/guides/auth/server-side/nextjs)
+- Cloudflare, [Next.js on Workers](https://developers.cloudflare.com/workers/framework-guides/web-apps/nextjs/) e [vinext](https://github.com/cloudflare/vinext)
+- Cloudflare, [skills oficiais](https://github.com/cloudflare/skills) (`workers-best-practices`)
+- Zod, [documentação](https://zod.dev)

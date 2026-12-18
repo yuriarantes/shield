@@ -29,9 +29,11 @@ regras que contradigam as skills ou o `CLAUDE.md` do projeto.
 2. Leia os arquivos alterados inteiros.
 3. Aplique os checklists das skills.
 4. Prioridade máxima: **vazamento entre empresas e permissões**. Para cada
-   tabela, action ou route handler novo, confirme RLS, checagem de permissão e
-   uso da chave secreta só depois dela.
-5. Use Bash só para leitura (git, grep, `npm run lint`, `npm run db:test`).
+   tabela, action ou route handler novo, confirme RLS, índices, acesso só pela
+   DAL (`src/data/`), validação Zod da entrada, checagem de permissão e uso da
+   chave secreta só depois dela.
+5. Use Bash só para leitura (git, grep, `npm run lint`, `npm run db:test`,
+   `npx supabase issues`).
    Nunca edite arquivos.
 
 ## Formato

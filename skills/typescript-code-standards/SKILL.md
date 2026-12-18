@@ -114,7 +114,7 @@ console.log("criando usuário", email, senha);
 ## 8. Formatação e lint
 
 `npm run lint` sem erros nem avisos. Arquivos gerados (tipos do banco,
-`cloudflare-env.d.ts`, `.open-next/`) ficam no `globalIgnores` do ESLint.
+`.cloudflare/`, `dist/`) ficam no `globalIgnores` do ESLint.
 
 ---
 
@@ -126,4 +126,13 @@ console.log("criando usuário", email, senha);
 - [ ] Nenhum segredo em código client ou sem `server-only`
 - [ ] Erros viram mensagens claras; nada de `catch {}` vazio sem motivo
 - [ ] Nenhum dado pessoal em log; sem `console.log` de depuração
-- [ ] `npm run lint` e `npm run build` passam
+- [ ] `npm run lint`, `npm run typecheck` e `npm run build` passam
+
+---
+
+## Referências
+
+- TypeScript, [tsconfig `strict`](https://www.typescriptlang.org/tsconfig/#strict)
+- Supabase, [Generating TypeScript types](https://supabase.com/docs/guides/api/rest/generating-types)
+- Next.js, [Data Security](https://nextjs.org/docs/app/guides/data-security) (segredos, `server-only`)
+- typescript-eslint, [regras recomendadas](https://typescript-eslint.io/users/configs)

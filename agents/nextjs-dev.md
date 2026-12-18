@@ -34,13 +34,14 @@ agent `git-commit`.
 
 1. **Descoberta:** leia as páginas, actions e migrations relacionadas, e a
    documentação da versão do Next.js em `node_modules/next/dist/docs/`.
-2. **Banco:** migration nova com `empresa_id`, RLS e testes em
-   `supabase/tests/`; `npm run db:reset`, `npm run db:types`, `npm run db:test`.
-3. **Servidor:** helpers em `src/lib/`, server actions e route handlers com
-   checagem de permissão primeiro.
+2. **Banco:** migration nova com `empresa_id`, RLS, índices e testes pgTAP em
+   `supabase/tests/`; `npm run db:reset`, `npm run db:types`, `npm run db:test`,
+   `npx supabase issues --fail-on warning`.
+3. **Servidor:** funções da DAL em `src/data/` (permissão, filtro `empresa_id`,
+   DTO); schemas Zod em `src/lib/validacao.ts`; actions e route handlers finos.
 4. **Interface:** páginas server, componentes client mínimos, pensando em 390 px.
-5. **Validação:** `npm run lint`, `npm run build` e, se mexeu em runtime ou
-   Cloudflare, `npm run preview` com um teste no navegador.
+5. **Validação:** `npm run lint`, `npm run typecheck`, `npm run build` e, se
+   mexeu em runtime ou Cloudflare, `npm run preview` com um teste no navegador.
 
 ## Ao terminar
 

@@ -3,18 +3,45 @@ name: supabase-multitenant
 description: >
   Banco Supabase/Postgres multi-empresa: migrations pelo CLI, empresa_id e RLS
   em toda tabela, chaves estrangeiras compostas, funções security definer no
-  schema privado, permissões por papel, tipos gerados e testes de RLS em SQL.
+  schema privado, permissões por papel, índices, tipos gerados, testes pgTAP
+  e ambiente local com Docker sem Docker Desktop.
   Use ao criar ou alterar tabelas, políticas, funções, migrations ou seed do
   Supabase, ou ao revisar acesso a dados.
 ---
 
 # Supabase multi-empresa
 
+Complementa as skills oficiais `supabase` e `postgres-best-practices`
+([supabase/agent-skills](https://github.com/supabase/agent-skills)); instale-as
+junto. Aqui ficam só as regras do Shield para multi-empresa.
+
+## 0. Ambiente local
+
+- Padrão: o ambiente inteiro sobe com **um comando**,
+  `docker compose up --build <projeto>-dev` (ex.: `niry-dev`), sem precisar de
+  Node na máquina. Ninguém roda `npm install` ou `supabase start` na mão.
+- Docker sem Docker Desktop: **Colima** no macOS, **Docker Engine no WSL2** no
+  Windows (projeto clonado dentro do WSL), Docker Engine no Linux.
+- O Supabase local continua sendo criado pelo Supabase CLI (mesmas versões da
+  nuvem), não por serviços escritos à mão no compose. O `compose.yaml` tem um
+  serviço `<projeto>-dev` (Node + Docker CLI) que:
+  - monta o projeto no mesmo caminho do host (`${PWD}:${PWD}`) e o socket do Docker;
+  - usa `network_mode: host`, para navegador e servidor usarem o mesmo endereço do Supabase;
+  - guarda `node_modules` num volume;
+  - roda um script que instala dependências, `supabase start`, gera o
+    `.env.local` com `supabase status -o env` e inicia o app; no `docker compose
+    down` roda `supabase stop`.
+- Comandos com o ambiente no ar: `docker compose exec <projeto>-dev npm run <script>`.
+
+---
+
 ## 1. Migrations pelo CLI, nunca pelo painel
 
 - `npx supabase migration new <nome>` e edite o SQL; aplique com `npm run db:reset`.
 - Nunca edite uma migration que já rodou em algum ambiente remoto: crie outra.
-- Depois de mudar o banco: `npm run db:types` e `npm run db:test`.
+- Depois de mudar o banco: `npm run db:types`, `npm run db:test` e
+  `npx supabase issues --fail-on warning` (verificador de segurança e
+  performance; antigo `db advisors`). Rode o mesmo no CI.
 - `seed.sql` só tem dados de teste e nunca vai para produção (`db push` sem `--include-seed`).
 
 ---
@@ -38,6 +65,8 @@ create policy "categorias: ver da empresa" on public.categorias for select to au
 - Políticas separadas por operação; `with check` em insert/update.
 - Envolva funções em `(select ...)` nas políticas para o Postgres avaliar uma vez.
 - `revoke all ... from anon` em toda tabela.
+- Índice em toda coluna usada em política e em toda FK, com `empresa_id` na
+  frente (ex.: `(empresa_id, produto_id)`). Sem índice, cada consulta varre a tabela.
 
 ---
 
@@ -80,10 +109,12 @@ Proteja em trigger `before update` os campos de controle (`empresa_id`,
 
 ---
 
-## 7. Testes de RLS em SQL
+## 7. Testes de RLS em pgTAP
 
-Arquivo `supabase/tests/*.sql` numa transação com `rollback`, simulando cada
-usuário do seed (`set_config('request.jwt.claims', ...)` + `set local role authenticated`).
+Arquivos `supabase/tests/*_test.sql` em pgTAP, rodados com `supabase test db`
+(`plan(n)`, `ok(...)`, `throws_ok(...)`, `finish()`), numa transação com
+`rollback`, simulando cada usuário do seed (`set_config('request.jwt.claims', ...)`
++ `set local role authenticated`).
 Para cada tabela nova, teste no mínimo:
 
 - vê só os dados da própria empresa;
@@ -100,4 +131,16 @@ Para cada tabela nova, teste no mínimo:
 - [ ] FKs entre tabelas de negócio são compostas com `empresa_id`
 - [ ] Funções `security definer` com `search_path = ''` e grants mínimos
 - [ ] Dados sensíveis em tabela própria protegida por permissão
-- [ ] Tipos regenerados (`db:types`) e testes de RLS cobrindo a mudança
+- [ ] Índices nas colunas das políticas e nas FKs
+- [ ] `supabase issues` sem avisos
+- [ ] Tipos regenerados (`db:types`) e testes pgTAP cobrindo a mudança
+
+---
+
+## Referências
+
+- Supabase, [Row Level Security](https://supabase.com/docs/guides/database/postgres/row-level-security) (inclui recomendações de performance)
+- Supabase, [Testing overview](https://supabase.com/docs/guides/local-development/testing/overview) (pgTAP)
+- Supabase, [Database Advisors](https://supabase.com/docs/guides/database/database-linter)
+- Supabase, [Docker and native runtimes](https://supabase.com/docs/guides/local-development/docker-and-native-runtimes)
+- Supabase, [skills oficiais](https://github.com/supabase/agent-skills)

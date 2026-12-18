@@ -14,8 +14,8 @@
 | `django-testing` | pytest, model_bakery, builders, mocks, Docker |
 | `git-conventions` | Conventional Commits, HEREDOC, Co-Authored-By, regras de segurança git, PR |
 | `typescript-code-standards` | strict sem any, tipos gerados do banco, env centralizado, segredos, erros, logs |
-| `nextjs-app-router` | Server Components, server actions com permissão, proxy de sessão, formulários, Cloudflare/OpenNext, PWA |
-| `supabase-multitenant` | Migrations pelo CLI, empresa_id + RLS, FKs compostas, schema privado, permissões por papel, testes de RLS |
+| `nextjs-app-router` | Server Components, camada de dados (DAL), actions com Zod, proxy de sessão, formulários, Cloudflare/vinext, PWA |
+| `supabase-multitenant` | Ambiente local com `docker compose up --build <projeto>-dev` (Colima/WSL2), migrations pelo CLI, empresa_id + RLS, índices, FKs compostas, schema privado, permissões por papel, testes pgTAP |
 
 ## Agents
 
@@ -66,6 +66,20 @@ Ou pelo terminal:
 claude plugin marketplace add yuriarantes/shield
 claude plugin install shield@yuriarantes-shield
 ```
+
+### Skills oficiais (projetos Next.js + Supabase + Cloudflare)
+
+As skills do Shield complementam as skills oficiais de cada ferramenta, que
+ficam com as boas práticas gerais. Instale junto:
+
+```bash
+claude plugin marketplace add supabase/agent-skills
+claude plugin install supabase@supabase-agent-skills
+claude plugin install postgres-best-practices@supabase-agent-skills
+claude plugin marketplace add cloudflare/skills
+```
+
+Depois, em `/plugin`, instale `workers-best-practices` do marketplace da Cloudflare.
 
 ## Atualizar
 

@@ -45,6 +45,8 @@ Interface (qualquer stack):
 | "Adiciona modo escuro no sistema" | `shield:ui-standards` | |
 | "O campo de data do filtro está cortado no celular" | `shield:ui-standards` | |
 | "Deixa o admin escolher a cor principal da empresa" | `shield:ui-standards` | |
+| "Cria a tela de cadastro de empresas com botão de novo" | `shield:ui-standards` | |
+| "O formulário de edição do usuário tem que abrir num modal" | `shield:ui-standards` | |
 
 ## Agents
 

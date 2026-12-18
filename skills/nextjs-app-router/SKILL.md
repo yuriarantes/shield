@@ -80,7 +80,11 @@ export async function deleteProduct(id: string): Promise<ActionState> {
 - `useActionState` com estado `{ ok?, error? }` e botão desabilitado enquanto envia.
 - Valores em reais: aceite `1.290,50` e normalize num helper (`parseCurrency`).
 - Campos com `inputMode` e `autoComplete` certos para o celular.
-- Depois de criar, `redirect` para a página do item; depois de editar, mostre `ok`.
+- Erros por campo no estado (`fieldErrors`), mostrados junto de cada campo.
+- Formulário em modal (padrão de listagens, `ui-standards` seção 7): a action
+  faz `revalidatePath` e devolve `{ ok: true }`; o client fecha o modal,
+  chama `router.refresh()` e mostra o toast. Formulário em página própria:
+  depois de criar, `redirect` para o item; depois de editar, mostre `ok`.
 
 ---
 

@@ -28,6 +28,16 @@ são usados quando deveriam. Rode num projeto Django real, numa sessão nova.
 | "Cria uma função utilitária para normalizar CPF" | `shield:python-code-standards` | |
 | "Commita essas mudanças" | `shield:git-conventions` (ou agent `git-commit`) | |
 
+Num projeto Next.js + Supabase:
+
+| Prompt | Esperado | OK? |
+|--------|----------|-----|
+| "Cria uma função para formatar telefone" (.ts) | `shield:typescript-code-standards` | |
+| "Cria a página de detalhe do pedido" | `shield:nextjs-app-router` | |
+| "Adiciona uma server action para cancelar a venda" | `shield:nextjs-app-router` | |
+| "Cria a tabela de vendas com RLS" | `shield:supabase-multitenant` | |
+| "O funcionário está vendo dados de outra empresa" | `shield:supabase-multitenant` | |
+
 ## Agents
 
 | Prompt | Esperado | OK? |
@@ -38,6 +48,8 @@ são usados quando deveriam. Rode num projeto Django real, numa sessão nova.
 | "Revisa minhas mudanças antes do PR" | `shield:python-django-reviewer` | |
 | "Documenta o fluxo de mensageria do app engine com diagrama" | `shield:django-documenter` | |
 | "Commita e abre o PR" | `shield:git-commit` | |
+| "Implementa a tela de vendas" (projeto Next.js) | `shield:nextjs-dev` | |
+| "Revisa minhas mudanças antes do PR" (projeto Next.js) | `shield:nextjs-reviewer` | |
 
 ## Testes negativos
 

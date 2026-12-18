@@ -1,6 +1,6 @@
 # 🛡️ Shield
 
-> Skills e agents para desenvolvimento Python/Django/DRF — padrões JSM.
+> Skills e agents para desenvolvimento Python/Django/DRF (padrões JSM) e Next.js/TypeScript/Supabase.
 
 ## Skills
 
@@ -13,6 +13,9 @@
 | `django-patterns` | Outbox, STOMP, Strategy, pipeline de validações, TypedDict |
 | `django-testing` | pytest, model_bakery, builders, mocks, Docker |
 | `git-conventions` | Conventional Commits, HEREDOC, Co-Authored-By, regras de segurança git, PR |
+| `typescript-code-standards` | strict sem any, tipos gerados do banco, env centralizado, segredos, erros, logs |
+| `nextjs-app-router` | Server Components, server actions com permissão, proxy de sessão, formulários, Cloudflare/OpenNext, PWA |
+| `supabase-multitenant` | Migrations pelo CLI, empresa_id + RLS, FKs compostas, schema privado, permissões por papel, testes de RLS |
 
 ## Agents
 
@@ -24,6 +27,10 @@
 | `python-django-reviewer` | Revisar código antes do PR |
 | `django-documenter` | Documentar módulo ou endpoint |
 | `git-commit` | Commitar e abrir PR |
+| `nextjs-dev` | Implementar feature ou fix em Next.js + Supabase |
+| `nextjs-reviewer` | Revisar código Next.js + Supabase antes do PR |
+
+Os agents `task-planner` e `git-commit` servem para as duas stacks.
 
 Dentro do plugin, skills e agents ganham o prefixo `shield:` (ex.: `shield:django-dev`).
 

@@ -16,14 +16,14 @@ Quando o tipo é realmente desconhecido, use `unknown` e estreite.
 
 ```ts
 // ✅ correto
-const corpo = (await resposta.json().catch(() => ({}))) as { erro?: string };
-if (e instanceof Error) setErro(e.message);
+const body = (await response.json().catch(() => ({}))) as { error?: string };
+if (e instanceof Error) setError(e.message);
 
 // ❌ errado
-const corpo: any = await resposta.json();
+const body: any = await response.json();
 ```
 
-`as` só para estreitar um valor já validado (ex.: depois de conferir `valor in PAPEIS`).
+`as` só para estreitar um valor já validado (ex.: depois de conferir `value in ROLES`).
 
 ---
 
@@ -34,10 +34,10 @@ Tipos de tabelas, enums e funções vêm do gerador do Supabase
 
 ```ts
 // ✅ correto
-export type Papel = Database["public"]["Enums"]["papel_empresa"];
+export type Role = Database["public"]["Enums"]["company_role"];
 
 // ❌ errado — duplica o banco e envelhece
-type Papel = "dono" | "gerente" | "funcionario";
+type Role = "owner" | "manager" | "employee";
 ```
 
 Componentes client que não podem importar módulos `server-only` recebem os
@@ -48,7 +48,7 @@ valores por props ou importam só o tipo (`import type`).
 ## 3. Variáveis de ambiente: um lugar só, falha cedo
 
 - Leia `process.env` só em módulos de configuração (ex.: `src/lib/supabase/env.ts`,
-  `src/lib/produto.ts`), com uma função ou constante por variável.
+  `src/lib/product.ts`), com uma função ou constante por variável.
 - Variável obrigatória ausente lança erro com o nome dela, não devolve `undefined`.
 - Mantenha `.env.example` atualizado com toda variável nova (sem valores reais).
 
@@ -78,7 +78,7 @@ fetch(`${process.env.NEXT_PUBLIC_SUPABASE_URL}/rest/v1/...`);
 
 ## 5. Erros: mensagem clara para o usuário, detalhe só no servidor
 
-- Server actions e route handlers devolvem `{ erro: "mensagem em português" }`
+- Server actions e route handlers devolvem `{ error: "mensagem em português" }`
   em vez de lançar para o cliente, e não repassam `error.message` do banco,
   exceto mensagens escritas por nós (ex.: `raise exception` com código `P0001`).
 - Nunca `catch {}` vazio, exceto com comentário dizendo por que é seguro ignorar.
@@ -94,24 +94,34 @@ Logue ids. Remova `console.log` de depuração antes do commit.
 
 ```ts
 // ✅ correto
-console.error("Falha ao salvar foto do produto", produtoId, error.code);
+console.error("Falha ao salvar foto do produto", productId, error.code);
 
 // ❌ errado
-console.log("criando usuário", email, senha);
+console.log("criando usuário", email, password);
 ```
 
 ---
 
 ## 7. Nomes e idioma
 
-- Domínio em português, como o produto (`produtos`, `empresa_id`, `obterPerfil`).
+- Código em inglês, como no Python: variáveis, funções, tipos, arquivos,
+  tabelas e colunas (`products`, `company_id`, `getProfile`).
+- Português só no que o usuário lê: textos de tela, mensagens de erro e
+  `raise exception`. Logs também em português, como no Python.
 - `camelCase` para variáveis e funções, `PascalCase` para componentes e tipos,
   `UPPER_SNAKE_CASE` para constantes de módulo.
 - Comentários explicam o porquê, não o quê.
 
 ---
 
-## 8. Formatação e lint
+## 8. Commits
+
+Regras de commit (formato, autorização, limites de linha) vivem na skill
+`git-conventions`. Não duplique aqui.
+
+---
+
+## 9. Formatação e lint
 
 `npm run lint` sem erros nem avisos. Arquivos gerados (tipos do banco,
 `cloudflare-env.d.ts`, `.open-next/`) ficam no `globalIgnores` do ESLint.
@@ -125,5 +135,6 @@ console.log("criando usuário", email, senha);
 - [ ] `process.env` só nos módulos de configuração; `.env.example` atualizado
 - [ ] Nenhum segredo em código client ou sem `server-only`
 - [ ] Erros viram mensagens claras; nada de `catch {}` vazio sem motivo
+- [ ] Nomes em inglês; textos de tela em português
 - [ ] Nenhum dado pessoal em log; sem `console.log` de depuração
 - [ ] `npm run lint` e `npm run build` passam

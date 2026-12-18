@@ -1,9 +1,9 @@
 ---
 name: supabase-multitenant
 description: >
-  Banco Supabase/Postgres multi-empresa: migrations pelo CLI, empresa_id e RLS
+  Banco Supabase/Postgres multi-empresa: migrations pelo CLI, company_id e RLS
   em toda tabela, chaves estrangeiras compostas, funções security definer no
-  schema privado, permissões por papel, tipos gerados e testes de RLS em SQL.
+  schema private, permissões por papel, tipos gerados e testes de RLS em SQL.
   Use ao criar ou alterar tabelas, políticas, funções, migrations ou seed do
   Supabase, ou ao revisar acesso a dados.
 ---
@@ -19,22 +19,22 @@ description: >
 
 ---
 
-## 2. Toda tabela de negócio: `empresa_id` + RLS
+## 2. Toda tabela de negócio: `company_id` + RLS
 
 ```sql
-create table public.categorias (
+create table public.categories (
   id          uuid primary key default gen_random_uuid(),
-  empresa_id  uuid not null default privado.empresa_atual() references public.empresas (id) on delete cascade,
-  nome        text not null check (length(trim(nome)) > 0),
-  unique (empresa_id, id)
+  company_id  uuid not null default private.current_company_id() references public.companies (id) on delete cascade,
+  name        text not null check (length(trim(name)) > 0),
+  unique (company_id, id)
 );
-alter table public.categorias enable row level security;
-revoke all on public.categorias from anon;
-create policy "categorias: ver da empresa" on public.categorias for select to authenticated
-  using (empresa_id = (select privado.empresa_atual()));
+alter table public.categories enable row level security;
+revoke all on public.categories from anon;
+create policy "categories: select own company" on public.categories for select to authenticated
+  using (company_id = (select private.current_company_id()));
 ```
 
-- `empresa_id` com default `privado.empresa_atual()`: o app não manda o valor.
+- `company_id` com default `private.current_company_id()`: o app não manda o valor.
 - Políticas separadas por operação; `with check` em insert/update.
 - Envolva funções em `(select ...)` nas políticas para o Postgres avaliar uma vez.
 - `revoke all ... from anon` em toda tabela.
@@ -43,19 +43,19 @@ create policy "categorias: ver da empresa" on public.categorias for select to au
 
 ## 3. Chaves estrangeiras compostas entre tabelas da empresa
 
-Referências entre tabelas de negócio usam `(empresa_id, id)`, para o banco
+Referências entre tabelas de negócio usam `(company_id, id)`, para o banco
 impedir que um produto aponte para a categoria de outra empresa:
 
 ```sql
-foreign key (empresa_id, categoria_id) references public.categorias (empresa_id, id)
-  on delete set null (categoria_id)
+foreign key (company_id, category_id) references public.categories (company_id, id)
+  on delete set null (category_id)
 ```
 
 ---
 
-## 4. Funções auxiliares no schema `privado`
+## 4. Funções auxiliares no schema `private`
 
-- Funções usadas em políticas ficam em `privado` (não exposto pela API),
+- Funções usadas em políticas ficam em `private` (não exposto pela API),
   `security definer`, `stable`, `set search_path = ''` e nomes qualificados.
 - `revoke all ... from public, anon` e `grant execute ... to authenticated`.
 - Funções que o app chama por RPC ficam em `public` com as mesmas regras.
@@ -65,18 +65,18 @@ foreign key (empresa_id, categoria_id) references public.categorias (empresa_id,
 ## 5. Permissões por papel
 
 - Papéis por empresa num enum; permissões configuráveis numa tabela por empresa
-  e papel, checadas por uma função única (`privado.pode('permissao')`).
+  e papel, checadas por uma função única (`private.can('permission')`).
 - Dado sensível (ex.: custo) vai para tabela separada, com RLS exigindo a
   permissão. Esconder coluna só na tela não basta.
-- Regras que a política não expressa (ex.: "só dono mexe em dono") viram trigger
+- Regras que a política não expressa (ex.: "só owner mexe em owner") viram trigger
   `before update` com `raise exception` em português.
 
 ---
 
 ## 6. Colunas que o usuário não pode alterar
 
-Proteja em trigger `before update` os campos de controle (`empresa_id`,
-`codigo`, `criado_por`, `criado_em`) e atualize `atualizado_em`.
+Proteja em trigger `before update` os campos de controle (`company_id`,
+`code`, `created_by`, `created_at`) e atualize `updated_at`.
 
 ---
 
@@ -96,8 +96,8 @@ Para cada tabela nova, teste no mínimo:
 ## Checklist de revisão de banco
 
 - [ ] Migration nova (nenhuma migration aplicada foi editada)
-- [ ] `empresa_id` com default, RLS ligada e `revoke ... from anon`
-- [ ] FKs entre tabelas de negócio são compostas com `empresa_id`
+- [ ] `company_id` com default, RLS ligada e `revoke ... from anon`
+- [ ] FKs entre tabelas de negócio são compostas com `company_id`
 - [ ] Funções `security definer` com `search_path = ''` e grants mínimos
 - [ ] Dados sensíveis em tabela própria protegida por permissão
 - [ ] Tipos regenerados (`db:types`) e testes de RLS cobrindo a mudança

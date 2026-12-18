@@ -41,6 +41,7 @@ shield/
 ├── .claude-plugin/
 │   ├── plugin.json        # manifesto do plugin
 │   └── marketplace.json   # marketplace que lista o plugin
+├── .claude/               # symlinks para skills/ e agents/ (threads de projeto na nuvem)
 ├── .github/workflows/      # validação automática do plugin
 ├── skills/                # uma pasta por skill, com SKILL.md
 ├── agents/                # um .md por agent
@@ -50,8 +51,8 @@ shield/
 
 ## Instalação
 
-> O repo é privado: a máquina precisa de login no GitHub. Passo a passo para
-> Windows (testado) e macOS no [ONBOARDING.md](ONBOARDING.md#1-nova-máquina--setup-inicial).
+> Passo a passo para Windows (testado) e macOS no
+> [ONBOARDING.md](ONBOARDING.md#1-nova-máquina--setup-inicial).
 
 Em qualquer sessão do Claude Code (terminal ou aba Code do Claude Desktop):
 
@@ -78,7 +79,13 @@ Depois rode `/reload-plugins` ou abra uma nova sessão.
 ## Publicar uma mudança
 
 1. Edite as skills ou agents numa branch e abra um PR. O GitHub Actions roda
-   `claude plugin validate .`.
+   `claude plugin validate .` e confere se todo item tem symlink em `.claude/`.
+   Skill ou agent novo precisa do symlink, senão não aparece nas threads de
+   projeto do claude.ai:
+   ```bash
+   ln -s ../../skills/<nome> .claude/skills/<nome>
+   ln -s ../../agents/<nome>.md .claude/agents/<nome>.md
+   ```
 2. Suba o `version` em `.claude-plugin/plugin.json`. Sem isso, o Claude Code
    pode não baixar a nova versão.
 3. Depois do merge, rode `/plugin marketplace update yuriarantes-shield` em cada máquina.

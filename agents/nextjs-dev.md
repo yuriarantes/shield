@@ -34,7 +34,7 @@ agent `git-commit`.
 
 1. **Descoberta:** leia as páginas, actions e migrations relacionadas, e a
    documentação da versão do Next.js em `node_modules/next/dist/docs/`.
-2. **Banco:** migration nova com `empresa_id`, RLS e testes em
+2. **Banco:** migration nova com `company_id`, RLS e testes em
    `supabase/tests/`; `npm run db:reset`, `npm run db:types`, `npm run db:test`.
 3. **Servidor:** helpers em `src/lib/`, server actions e route handlers com
    checagem de permissão primeiro.

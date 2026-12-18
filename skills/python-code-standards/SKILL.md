@@ -129,18 +129,27 @@ def get_map() -> dict[str, int]: ...
 
 ---
 
-## 5. Commits
+## 5. Idioma
+
+- Código em inglês: variáveis, funções, classes, módulos, campos e tabelas.
+- Português no que o usuário lê (mensagens de erro, `verbose_name`, `help_text`)
+  e nos logs.
+
+---
+
+## 6. Commits
 
 Regras de commit (formato, autorização, limites de linha) vivem na skill
 `git-conventions`. Não duplique aqui.
 
 ---
 
-## 6. Checklist antes de declarar pronto
+## 7. Checklist antes de declarar pronto
 
 
 - [ ] Todos os imports organizados (stdlib → third-party → local)
 - [ ] Nenhum import órfão após remoções
+- [ ] Nomes em inglês
 - [ ] Type hints em todos os parâmetros e retornos de funções novas/modificadas
 - [ ] Nenhuma f-string em todo o código adicionado
 - [ ] Nenhum `.format()` em todo o código adicionado
@@ -150,7 +159,7 @@ Regras de commit (formato, autorização, limites de linha) vivem na skill
 
 ---
 
-## 7. Proibições Python clássicas
+## 8. Proibições Python clássicas
 
 ### Sem `bare except:`
 

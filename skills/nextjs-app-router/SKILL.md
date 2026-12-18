@@ -27,9 +27,9 @@ O Next.js muda entre versões (ex.: no 16, `middleware.ts` virou `proxy.ts`;
 
 ```tsx
 // ✅ página server busca e passa para o formulário client
-export default async function NovoProduto() {
-  const [perfil, opcoes] = await Promise.all([obterPerfil(), opcoesDoFormulario()]);
-  return <FormularioProduto opcoes={opcoes} verCustos={perfil.pode.ver_custos} />;
+export default async function NewProductPage() {
+  const [profile, options] = await Promise.all([getProfile(), getFormOptions()]);
+  return <ProductForm options={options} canViewCosts={profile.can.view_costs} />;
 }
 ```
 
@@ -40,18 +40,18 @@ Busque em paralelo com `Promise.all` quando as consultas não dependem uma da ou
 ## 3. Server actions e route handlers: permissão primeiro
 
 Toda server action e route handler começa conferindo quem chama
-(`obterPerfil()`, `exigirPermissao(...)`, `exigirDono()`), depois valida a
+(`getProfile()`, `requirePermission(...)`, `requireOwner()`), depois valida a
 entrada, e só então grava.
 
 ```ts
 "use server";
-export async function apagarProduto(id: string): Promise<Estado> {
-  await exigirPermissao("apagar_produtos");   // 1. quem
+export async function deleteProduct(id: string): Promise<ActionState> {
+  await requirePermission("delete_products");   // 1. quem
   const supabase = await createClient();        // 2. cliente com a sessão (RLS)
-  const { data, error } = await supabase.from("produtos").delete().eq("id", id).select("id");
-  if (error || !data?.length) return { erro: "Não foi possível apagar o produto." };
-  revalidatePath("/produtos");                  // 3. atualiza as telas afetadas
-  redirect("/produtos");
+  const { data, error } = await supabase.from("products").delete().eq("id", id).select("id");
+  if (error || !data?.length) return { error: "Não foi possível apagar o produto." };
+  revalidatePath("/products");                  // 3. atualiza as telas afetadas
+  redirect("/products");
 }
 ```
 
@@ -77,8 +77,8 @@ export async function apagarProduto(id: string): Promise<Estado> {
 
 ## 5. Formulários
 
-- `useActionState` com estado `{ ok?, erro? }` e botão desabilitado enquanto envia.
-- Valores em reais: aceite `1.290,50` e normalize num helper (`lerMoeda`).
+- `useActionState` com estado `{ ok?, error? }` e botão desabilitado enquanto envia.
+- Valores em reais: aceite `1.290,50` e normalize num helper (`parseCurrency`).
 - Campos com `inputMode` e `autoComplete` certos para o celular.
 - Depois de criar, `redirect` para a página do item; depois de editar, mostre `ok`.
 

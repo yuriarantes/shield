@@ -98,7 +98,8 @@ export async function deleteProduct(id: string): Promise<ActionState> {
 
 ## 7. Mobile e PWA
 
-- Layout pensado primeiro para 390 px de largura.
+- Layout pensado primeiro para 390 px de largura, seguindo `ui-standards`
+  (tokens, tema claro/escuro, sidebar de módulos, filtros responsivos).
 - `manifest.ts`, ícones 192/512 e maskable, `apple-icon.png`.
 - Fotos comprimidas no aparelho antes do upload (lado maior ≤ 1280 px, WebP com
   fallback JPEG).
@@ -114,3 +115,4 @@ export async function deleteProduct(id: string): Promise<ActionState> {
 - [ ] `revalidatePath` nas telas afetadas
 - [ ] Consultas independentes em paralelo; sem N+1 (use embeds do PostgREST)
 - [ ] Testado em 390 px e com `npm run preview`
+- [ ] Interface conforme o checklist de `ui-standards`

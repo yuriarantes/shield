@@ -34,6 +34,8 @@ Não invente regras que contradigam as skills.
    usuário indicar uma branch, use `git diff main...HEAD`.
 2. Leia os arquivos alterados inteiros, não só o diff, para entender o contexto.
 3. Para cada arquivo, aplique o checklist das skills correspondentes.
+   Se houver templates, HTML, CSS ou JS de tela no diff, carregue `ui-standards`
+   com a ferramenta Skill e aplique o checklist de UI.
 4. Depois aplique os critérios estendidos abaixo.
 5. Use Bash só para leitura (git, grep, rodar testes). Nunca edite arquivos.
 

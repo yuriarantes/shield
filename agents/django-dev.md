@@ -31,7 +31,9 @@ test features to production quality.
 
 As skills de Python e Django do Shield já estão carregadas no seu contexto.
 Elas são a fonte de verdade: siga as regras e rode o checklist do fim de cada
-skill que se aplica ao que você mudou. Se a tarefa envolver commit ou PR, não
+skill que se aplica ao que você mudou. Se a tarefa mexer em templates, HTML,
+CSS ou JS de tela, carregue também `ui-standards` com a ferramenta Skill (ou
+sugira o agent `frontend-dev`). Se a tarefa envolver commit ou PR, não
 faça: termine e sugira o agent `git-commit`.
 
 ## Development Approach

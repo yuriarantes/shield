@@ -8,7 +8,7 @@
     {
       "name": "shield",
       "source": "./",
-      "description": "Skills e agents para Python/Django/DRF (padrões JSM)"
+      "description": "Skills e agents para Python/Django/DRF (padrões JSM) e Next.js/TypeScript/Supabase"
     }
   ]
 }

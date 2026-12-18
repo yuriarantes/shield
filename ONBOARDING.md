@@ -60,10 +60,11 @@ skills aparecem como sugestões (`/shield:django-models`, ...).
 
 Esperado em `Component inventory`:
 ```
-Skills (7)  django-models, django-patterns, django-settings-and-env, django-testing,
-            django-views-and-serializers, git-conventions, python-code-standards
-Agents (6)  django-analyzer, django-dev, django-documenter, git-commit,
-            python-django-reviewer, task-planner
+Skills (10) django-models, django-patterns, django-settings-and-env, django-testing,
+            django-views-and-serializers, git-conventions, nextjs-app-router,
+            python-code-standards, supabase-multitenant, typescript-code-standards
+Agents (8)  django-analyzer, django-dev, django-documenter, git-commit,
+            nextjs-dev, nextjs-reviewer, python-django-reviewer, task-planner
 ```
 
 ---
@@ -214,8 +215,8 @@ O git-commit vai:
 |----------|-------|
 | Entender e planejar uma task | `task-planner` |
 | Investigar código sem modificar | `django-analyzer` |
-| Implementar feature ou fix | `django-dev` |
-| Revisar código antes do PR | `python-django-reviewer` |
+| Implementar feature ou fix | `django-dev` (Django) ou `nextjs-dev` (Next.js) |
+| Revisar código antes do PR | `python-django-reviewer` (Django) ou `nextjs-reviewer` (Next.js) |
 | Documentar módulo ou endpoint | `django-documenter` |
 | Commitar e abrir PR | `git-commit` |
 
